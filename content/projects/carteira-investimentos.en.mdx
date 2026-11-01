@@ -1,0 +1,111 @@
+---
+title: Investment portfolio tracker
+slug: carteira-investimentos
+summary: Full-stack investing app with automatic quotes, fixed income valued on its accrual curve, time-weighted returns against CDI and Ibovespa, Brazilian income-tax calculation and a market dashboard fed by 7 public data sources.
+category: [fullstack, dados-bi]
+stack:
+  [
+    Next.js 16,
+    TypeScript,
+    React 19,
+    Server Actions,
+    PostgreSQL,
+    Neon,
+    Prisma 7,
+    Auth.js,
+    Zod,
+    Tailwind CSS,
+    shadcn/ui,
+    Recharts,
+    Vitest,
+    Vercel Cron,
+  ]
+role: Full-stack Developer (personal project)
+period: Oct 2026
+status: produção
+visibility: privado
+cover: /images/projects/carteira-investimentos/cover.svg
+gallery: []
+metrics: ["144 automated tests", "7 public data sources", "13 database models", "11 modules"]
+featured: true
+order: 2
+---
+
+## Problem
+
+New investors scatter their information across a broker, a spreadsheet and news sites. At tax time
+nobody knows the average cost of each asset, fixed income only shows the amount invested, and the
+simplest question has no answer: **is the portfolio beating the CDI rate?**
+
+## Solution
+
+A **Next.js 16** web app (App Router, Server Components and Server Actions) with **PostgreSQL on
+Neon** through **Prisma 7**, and **Auth.js Google sign-in** restricted to an allow-list of e-mails.
+Trades are entered by hand and quotes arrive on their own, refreshed by a **Vercel Cron** job on
+business days.
+
+- **Assets**: Brazilian stocks, REITs (FIIs), ETFs, BDRs, crypto and US assets, with average cost
+  (fees included), a guard against selling more than you hold and USD assets converted at each
+  trade's exchange rate
+- **Fixed income on the accrual curve**: CDBs, LCI/LCA, CRI/CRA, debentures, Treasury bonds and
+  savings, updated with CDI, Selic and IPCA from the Central Bank, with estimated regressive tax
+- **Time-weighted returns** against CDI and Ibovespa, dividends with yield on cost, target
+  allocation with "where to invest next" without selling, and goals with a projected date
+- **Income tax**: monthly calculation with exemptions, loss carry-forward, withholding, tax slips
+  that roll over below R$ 10, annual foreign-asset tax (Law 14,754/2023) and the assets statement
+- **Market**: rates, inflation, stocks, FX, global markets, crypto and the Focus survey, each
+  indicator explaining its effect on the user's own portfolio, the Copom and IBGE calendar, and a
+  **"where does fixed income pay more"** simulator
+- **Emergency fund**, a **Where to start** guide and a **How to invest** tab, educational and never
+  recommending an institution or asset
+- **Privacy (LGPD)**: export all data as JSON and delete the account entirely
+
+```mermaid
+flowchart LR
+  U[User] -->|Google OAuth| APP[Next.js · Server Actions]
+  APP --> DB[(PostgreSQL · Neon)]
+  CRON[Vercel Cron] --> APP
+  APP --> BR[brapi · B3]
+  APP --> BC[Central Bank · SGS and Focus]
+  APP --> CG[CoinGecko]
+  APP --> FH[Finnhub · US]
+  APP --> YF[Yahoo · indices]
+  APP --> IB[IBGE · calendar]
+```
+
+## Outcome
+
+- Live on Vercel, with migrations applied during the build
+- **144 tests** (Vitest) across 19 files covering average cost, tax, fixed income, TWR,
+  rebalancing, simulators and the external API readers
+- Financial rules written as pure functions, separate from the database and the UI
+- Environment variables and API responses validated with **Zod**: if a source changes its format,
+  the indicator disappears instead of showing a wrong number
+
+## Technical challenges
+
+### Returns that don't mistake deposits for gains
+
+Deposit R$ 1,000 and the balance goes up, but that is not a return. The comparison with CDI and
+Ibovespa uses **time-weighted return (TWR)**: each day's return removes that day's net cash flow
+and daily returns are chained by multiplication, in O(n). A daily snapshot written by the cron job
+feeds the series.
+
+### Income tax in one place
+
+Rates, exemption limits and tax-slip codes live in a single module, with the source law noted next
+to each value. When the law changes, one file changes, and the tests immediately show what it
+affected.
+
+### Unreliable free data sources
+
+Seven different sources, some unofficial and rate-limited. Each reader is a pure function that
+validates the payload with Zod and never touches the network, so it can be tested against recorded
+responses. On screen, each indicator fails on its own without taking the page down.
+
+## Lessons
+
+- In a financial app, pure and tested calculations matter more than a pretty screen: the number has
+  to be right before any chart.
+- Explaining why an indicator matters teaches more than showing its value.
+- External data is untrusted input, even when it comes from a government source.

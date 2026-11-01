@@ -1260,6 +1260,150 @@ covers["portfolio"] = () => {
   return svg(browser(x, y, w, h, "gustavocunha · portfolio", site) + ci);
 };
 
+covers["carteira-investimentos"] = () => {
+  const x = 120;
+  const y = 90;
+  const w = 1360;
+  const h = 720;
+  const r = rng(11);
+
+  // Menu lateral
+  const nav = [
+    rect(x, y + 44, 230, h - 44, { fill: C.s2 }),
+    ...[0, 1, 2, 3, 4, 5, 6].map((i) =>
+      g(
+        [
+          rect(x + 24, y + 86 + i * 52, 18, 18, { rx: 5, fill: i === 0 ? C.green : C.s3 }),
+          sk(x + 54, y + 90 + i * 52, 90 + Math.round(r() * 50), 10, i === 0 ? C.ink1 : C.ink3),
+        ].join(""),
+      ),
+    ),
+  ].join("");
+
+  // Cartões de resumo
+  const cx = x + 270;
+  const cards = [0, 1, 2]
+    .map((i) =>
+      g(
+        [
+          card(cx + i * 360, y + 80, 330, 120, { rx: 14 }),
+          sk(cx + 24 + i * 360, y + 106, 110, 10, C.ink3),
+          sk(cx + 24 + i * 360, y + 136, 170, 18, C.ink1),
+          rect(cx + 24 + i * 360, y + 170, 64, 14, {
+            rx: 7,
+            fill: i === 2 ? C.blue : C.green,
+            opacity: 0.18,
+          }),
+        ].join(""),
+      ),
+    )
+    .join("");
+
+  // Gráfico: carteira x CDI x IBOV (linhas ilustrativas, sem valores)
+  const gx = cx;
+  const gy = y + 230;
+  const gw = 690;
+  const gh = 300;
+  const serie = (seed, drift, noise) => {
+    const rr = rng(seed);
+    let v = 0;
+    return Array.from({ length: 24 }, (_, i) => {
+      v += drift + (rr() - 0.5) * noise;
+      return [gx + 30 + (i * (gw - 60)) / 23, gy + gh - 50 - v];
+    });
+  };
+  const chart = [
+    card(gx, gy, gw, gh, { rx: 14 }),
+    sk(gx + 24, gy + 26, 150, 11, C.ink2),
+    ...[0, 1, 2, 3].map((i) =>
+      line(gx + 30, gy + 80 + i * 50, gx + gw - 30, gy + 80 + i * 50, {
+        stroke: C.line,
+        strokeDasharray: "4 6",
+      }),
+    ),
+    pathEl(smoothPath(serie(5, 7.5, 18)), {
+      fill: "none",
+      stroke: C.green,
+      strokeWidth: 4,
+      strokeLinecap: "round",
+    }),
+    pathEl(smoothPath(serie(6, 6, 2)), {
+      fill: "none",
+      stroke: C.blue,
+      strokeWidth: 3,
+      strokeDasharray: "8 7",
+    }),
+    pathEl(smoothPath(serie(9, 4, 30)), { fill: "none", stroke: C.amber, strokeWidth: 3 }),
+    ...[
+      ["carteira", C.green],
+      ["CDI", C.blue],
+      ["IBOV", C.amber],
+    ].map(([label, color], i) =>
+      g(
+        [
+          circle(gx + 420 + i * 92, gy + 31, 6, { fill: color }),
+          text(gx + 432 + i * 92, gy + 37, label, { size: 15, font: MONO, fill: C.ink2 }),
+        ].join(""),
+      ),
+    ),
+  ].join("");
+
+  // Alocação (donut)
+  const dx = gx + gw + 30;
+  const donutParts = [
+    [0.42, C.green],
+    [0.26, C.blue],
+    [0.18, C.amber],
+    [0.14, C.violet],
+  ];
+  let acc = 0;
+  const rr = 82;
+  const len = 2 * Math.PI * rr;
+  const donut = donutParts
+    .map(([v, c]) => {
+      const seg = `<circle cx="${dx + 165}" cy="${gy + 140}" r="${rr}" fill="none" stroke="${c}" stroke-width="30" stroke-dasharray="${(v * len).toFixed(1)} ${len.toFixed(1)}" stroke-dashoffset="${(-acc * len).toFixed(1)}" transform="rotate(-90 ${dx + 165} ${gy + 140})"/>`;
+      acc += v;
+      return seg;
+    })
+    .join("");
+  const alloc = [
+    card(dx, gy, 330, gh, { rx: 14 }),
+    sk(dx + 24, gy + 26, 100, 11, C.ink2),
+    donut,
+    ...donutParts.map(([, c], i) =>
+      g(
+        [
+          circle(dx + 40 + (i % 2) * 150, gy + 252 + Math.floor(i / 2) * 26, 6, { fill: c }),
+          sk(dx + 54 + (i % 2) * 150, gy + 247 + Math.floor(i / 2) * 26, 70, 9, C.ink3),
+        ].join(""),
+      ),
+    ),
+  ].join("");
+
+  // Tabela de ativos
+  const ty = gy + gh + 24;
+  const table = [
+    card(cx, ty, 1050, 130, { rx: 14 }),
+    ...[0, 1, 2].map((i) =>
+      g(
+        [
+          rect(cx + 24, ty + 22 + i * 34, 64, 20, { rx: 6, fill: C.s2 }),
+          sk(cx + 110, ty + 28 + i * 34, 160 + Math.round(r() * 80), 9, C.ink3),
+          sk(cx + 620, ty + 28 + i * 34, 90, 9, C.ink2),
+          sk(cx + 800, ty + 28 + i * 34, 70, 9, C.ink2),
+          rect(cx + 950, ty + 24 + i * 34, 64, 16, {
+            rx: 8,
+            fill: r() > 0.35 ? C.green : C.red,
+            opacity: 0.2,
+          }),
+        ].join(""),
+      ),
+    ),
+  ].join("");
+
+  return svg(browser(x, y, w, h, "carteira · início", nav + cards + chart + alloc + table));
+};
+
 // ---------- saída ----------
 const root = path.resolve(
   path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1")),

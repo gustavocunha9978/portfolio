@@ -1,0 +1,111 @@
+---
+title: Carteira de investimentos
+slug: carteira-investimentos
+summary: App fullstack de investimentos com cotação automática, renda fixa calculada na curva, rentabilidade TWR contra CDI e Ibovespa, apuração de Imposto de Renda e um painel de mercado com 7 fontes de dados públicas.
+category: [fullstack, dados-bi]
+stack:
+  [
+    Next.js 16,
+    TypeScript,
+    React 19,
+    Server Actions,
+    PostgreSQL,
+    Neon,
+    Prisma 7,
+    Auth.js,
+    Zod,
+    Tailwind CSS,
+    shadcn/ui,
+    Recharts,
+    Vitest,
+    Vercel Cron,
+  ]
+role: Desenvolvedor Fullstack (projeto pessoal)
+period: out 2026
+status: produção
+visibility: privado
+cover: /images/projects/carteira-investimentos/cover.svg
+gallery: []
+metrics:
+  ["144 testes automatizados", "7 fontes de dados públicas", "13 modelos no banco", "11 módulos"]
+featured: true
+order: 2
+---
+
+## Problema
+
+Quem começa a investir espalha a informação entre corretora, planilha e site de notícia. Na hora do
+Imposto de Renda ninguém sabe o preço médio de cada ativo, a renda fixa aparece só pelo valor
+aplicado e não dá para responder a pergunta mais simples: **a carteira está rendendo mais que o CDI?**
+
+## Solução
+
+Um app web em **Next.js 16** (App Router, Server Components e Server Actions) com **PostgreSQL no
+Neon** via **Prisma 7** e login **Auth.js com Google** restrito a uma lista de e-mails. Os
+lançamentos são manuais e as cotações chegam sozinhas, atualizadas por um **Vercel Cron** em dias
+úteis.
+
+- **Ativos**: ações, FIIs, ETFs, BDRs, cripto e exterior, com preço médio (taxas incluídas), bloqueio
+  de venda maior que o saldo e ativos em dólar convertidos pela cotação de cada operação
+- **Renda fixa na curva**: CDB, LCI/LCA, CRI/CRA, debêntures, Tesouro e poupança atualizados com CDI,
+  Selic e IPCA do Banco Central, com IR regressivo estimado
+- **Rentabilidade TWR** contra CDI e Ibovespa, proventos com yield on cost, alocação alvo com sugestão
+  de aporte sem vender e metas com previsão de data
+- **Imposto de Renda**: apuração mensal com isenções, compensação de prejuízo, IRRF, DARF com acúmulo
+  abaixo de R$ 10, exterior anual (Lei 14.754/2023) e Bens e Direitos
+- **Mercado**: juros, inflação, bolsa, câmbio, mundo, cripto e Boletim Focus, cada indicador com o
+  efeito explicado na carteira do usuário, agenda do Copom e do IBGE e um simulador de **onde rende
+  mais na renda fixa**
+- **Reserva de emergência**, guia **Por onde começar** e aba **Como investir**, educativos e sem
+  indicar instituição ou ativo
+- **LGPD**: exportação de todos os dados em JSON e exclusão total da conta
+
+```mermaid
+flowchart LR
+  U[Usuário] -->|Google OAuth| APP[Next.js · Server Actions]
+  APP --> DB[(PostgreSQL · Neon)]
+  CRON[Vercel Cron] --> APP
+  APP --> BR[brapi · B3]
+  APP --> BC[Banco Central · SGS e Focus]
+  APP --> CG[CoinGecko]
+  APP --> FH[Finnhub · EUA]
+  APP --> YF[Yahoo · índices]
+  APP --> IB[IBGE · agenda]
+```
+
+## Resultado
+
+- No ar na Vercel, com migrations aplicadas no próprio build
+- **144 testes** (Vitest) em 19 arquivos cobrindo preço médio, IR, renda fixa, TWR, rebalanceamento,
+  simuladores e os leitores das APIs externas
+- Regras financeiras em funções puras, separadas do banco e da interface
+- Variáveis de ambiente e respostas de API validadas com **Zod**: se uma fonte muda de formato, o
+  indicador some em vez de mostrar número errado
+
+## Desafios técnicos
+
+### Rentabilidade que não confunde aporte com ganho
+
+Se a pessoa aporta R$ 1.000, o patrimônio sobe, mas isso não é rendimento. A comparação com CDI e
+Ibovespa usa **rentabilidade ponderada pelo tempo (TWR)**: o retorno de cada dia desconta o fluxo
+líquido do dia e os retornos são encadeados por produto, em O(n). Um snapshot diário do patrimônio,
+gravado pelo cron, alimenta a série.
+
+### Imposto de Renda em um lugar só
+
+Alíquotas, limites de isenção e códigos de DARF ficam centralizados num único módulo, com a lei de
+origem comentada ao lado. Quando a legislação muda, muda um arquivo, e os testes mostram na hora o
+que foi afetado.
+
+### Fontes gratuitas instáveis
+
+Sete fontes diferentes, algumas não oficiais e com limite de requisição. Cada leitor é uma função
+pura que valida a resposta com Zod e nunca acessa a rede, então dá para testar com respostas
+gravadas. Na tela, cada indicador falha de forma isolada sem derrubar a página.
+
+## Aprendizados
+
+- Em app financeiro, cálculo puro e testado vale mais que tela bonita: o número precisa estar certo
+  antes de qualquer gráfico.
+- Mostrar o "porquê" de cada indicador ensina mais do que só mostrar o valor.
+- Dado externo é entrada não confiável, mesmo quando vem de órgão oficial.
