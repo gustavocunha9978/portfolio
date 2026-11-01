@@ -3,14 +3,33 @@ title: Escalas Life
 slug: escalas-life
 summary: Sistema de escalas para ministérios de igreja, com vários ambientes, permissões por papel, indisponibilidades e escala automática mensal que respeita as restrições de cada voluntário.
 category: [fullstack]
-stack: [TypeScript, Node.js, React, Vite, PostgreSQL, Supabase, Docker, Vercel]
+stack:
+  [
+    TypeScript,
+    Node.js,
+    React,
+    Vite,
+    PostgreSQL,
+    Supabase,
+    Tiptap,
+    PWA,
+    Docker,
+    GitHub Actions,
+    Vercel,
+  ]
 role: Desenvolvedor Fullstack
 period: ago–out 2026
 status: produção
 visibility: privado
 cover: /images/projects/escalas-life/cover.svg
 gallery: []
-metrics: ["Escala automática mensal", "Regras validadas no servidor"]
+metrics:
+  [
+    "Escala automática mensal",
+    "Regras validadas no servidor",
+    "PWA instalável",
+    "API v1 para integrações",
+  ]
 featured: true
 order: 7
 ---
@@ -35,6 +54,25 @@ Minhas entregas no projeto:
 - CRUD completo e **recuperação de senha**
 - **Ordem do culto** para a equipe de líderes
 - Correções de segurança e robustez apontadas em revisão
+- **Revisão de arquitetura**: servidor dividido em módulos de rotas, uma rota única `/api/app-data`
+  para carregar a tela e limpeza do banco
+- **PWA** com manifest e ícones para instalar no celular, sininho de avisos, atalho para o WhatsApp
+  e "hoje" calculado no fuso da igreja
+- **CI no GitHub Actions** (typecheck, testes e build) e README atualizado
+- **Regras de acesso por papel**: membro vê só os próprios cultos, líder só os ministérios dele e
+  admin de ambiente define os admins do ambiente; sábado como dia de culto e indisponibilidade
+  "todo sábado"
+
+### Evolução do produto (out/2026)
+
+Com o time, o sistema passou a cobrir a operação inteira do culto:
+
+- **Convite por link**: o líder gera o link, a pessoa pede para entrar e o líder aprova
+- **Ministério compartilhado** entre os dois ambientes, com escala automática separada por ambiente
+- **Checklist dos ministérios** e **limpeza por GC** com passo a passo em texto rico (**Tiptap**) e
+  fotos, confirmação com foto pelo líder do GC e página de relatórios
+- **Trocas de escala** vaga por vaga com aviso por e-mail
+- **API v1** com token pessoal para automações
 
 ## Resultado
 

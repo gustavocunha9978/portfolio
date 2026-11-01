@@ -3,14 +3,33 @@ title: Escalas Life
 slug: escalas-life
 summary: Volunteer scheduling for church ministries, with multiple environments, role-based permissions, unavailability tracking and a monthly auto-scheduler that respects each volunteer's constraints.
 category: [fullstack]
-stack: [TypeScript, Node.js, React, Vite, PostgreSQL, Supabase, Docker, Vercel]
+stack:
+  [
+    TypeScript,
+    Node.js,
+    React,
+    Vite,
+    PostgreSQL,
+    Supabase,
+    Tiptap,
+    PWA,
+    Docker,
+    GitHub Actions,
+    Vercel,
+  ]
 role: Fullstack Developer
 period: Aug–Oct 2026
 status: produção
 visibility: privado
 cover: /images/projects/escalas-life/cover.svg
 gallery: []
-metrics: ["Monthly auto-scheduling", "Server-side rule validation"]
+metrics:
+  [
+    "Monthly auto-scheduling",
+    "Server-side rule validation",
+    "Installable PWA",
+    "v1 API for integrations",
+  ]
 featured: true
 order: 7
 ---
@@ -35,6 +54,25 @@ My contributions:
 - Full CRUD and **password recovery**
 - **Service order** view for the leadership team
 - Security and robustness fixes raised in review
+- **Architecture review**: the server split into route modules, a single `/api/app-data` endpoint to
+  load the app and a database cleanup
+- **PWA** with manifest and icons so it installs on phones, a notification bell, a WhatsApp shortcut
+  and "today" computed in the church's time zone
+- **GitHub Actions CI** (typecheck, tests and build) and an updated README
+- **Role-based access rules**: members only see their own services, leaders only their ministries and
+  environment admins appoint that environment's admins; Saturday as the service day and an
+  "every Saturday" unavailability option
+
+### How the product grew (Oct 2026)
+
+Together with the team, the app grew to cover the whole service operation:
+
+- **Invite links**: a leader creates the link, the person asks to join and the leader approves
+- **Shared ministries** across both environments, with auto-scheduling split per environment
+- **Ministry checklists** and **cleaning duty per small group**, with rich-text step-by-step guides
+  (**Tiptap**) and photos, photo confirmation by the group leader and a reports page
+- **Shift swaps** slot by slot with e-mail notifications
+- **v1 API** with personal tokens for automations
 
 ## Result
 
