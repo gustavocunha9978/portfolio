@@ -3,14 +3,25 @@ title: Shared household budget
 slug: orcamento-compartilhado
 summary: A couple's budgeting app that replaced a manual spreadsheet, with simultaneous multi-device editing on real-time Firestore.
 category: [fullstack]
-stack: [React, TypeScript, Vite, Firebase Auth, Firestore, Firebase Hosting, Recharts, jsPDF]
+stack:
+  [
+    React,
+    TypeScript,
+    Vite,
+    Firebase Auth,
+    Firestore,
+    Firebase Hosting,
+    Recharts,
+    jsPDF,
+    GitHub Actions,
+  ]
 role: Developer
 period: 2026
 status: produção
 visibility: privado
 cover: /images/projects/orcamento-compartilhado/cover.svg
 gallery: []
-metrics: ["Real-time sync", "PDF export"]
+metrics: ["Real-time sync", "PDF export", "Auto-deploy on every push"]
 featured: false
 order: 8
 ---
@@ -30,12 +41,22 @@ version conflicts.
 - Configurable default categories
 - On-screen sync indicator
 - **Recharts** dashboard and monthly **PDF** export
+- **Shared bills** split in proportion to each salary, with the month's settlement (who sends how much)
+- **Credit cards** with instalment and recurring purchases, the month's bill and a 12-month projection
+- **Salary paid on more than one date**, with planning per paycheck
+- **Weekly spending per person** over the calendar's real weeks (4, 5 or 6 a month), with the balance
+  carried from one week to the next
+- **Meal and fuel vouchers** tracked separately
+- **Shared shopping list** with usual items and a live running total; finishing the trip deducts it
+  from the meal voucher
+- **Savings goals** for the couple or each person, with deposits and a monthly target
 
 ## Result
 
 - The spreadsheet was retired
 - Both edit at the same time, from any device
 - Hosted on Firebase Hosting, no server to maintain
+- Every push to `main` deploys the site and Firestore rules through **GitHub Actions** in about 2 minutes
 
 ## Lessons learned
 

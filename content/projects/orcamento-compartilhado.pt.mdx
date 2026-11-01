@@ -3,14 +3,25 @@ title: Orçamento compartilhado
 slug: orcamento-compartilhado
 summary: App de orçamento para casal que substituiu uma planilha manual, com edição simultânea em vários dispositivos usando Firestore em tempo real.
 category: [fullstack]
-stack: [React, TypeScript, Vite, Firebase Auth, Firestore, Firebase Hosting, Recharts, jsPDF]
+stack:
+  [
+    React,
+    TypeScript,
+    Vite,
+    Firebase Auth,
+    Firestore,
+    Firebase Hosting,
+    Recharts,
+    jsPDF,
+    GitHub Actions,
+  ]
 role: Desenvolvedor
 period: 2026
 status: produção
 visibility: privado
 cover: /images/projects/orcamento-compartilhado/cover.svg
 gallery: []
-metrics: ["Sincronização em tempo real", "Exportação em PDF"]
+metrics: ["Sincronização em tempo real", "Exportação em PDF", "Deploy automático a cada push"]
 featured: false
 order: 8
 ---
@@ -30,12 +41,22 @@ com `onSnapshot`, então uma alteração feita num celular aparece no outro na h
 - Categorias padrão configuráveis
 - Indicador de sincronização na tela
 - Dashboard com **Recharts** e exportação do mês em **PDF**
+- **Contas do casal** divididas proporcionalmente ao salário, com acerto do mês (quem transfere quanto)
+- **Cartões** com compras parceladas e recorrentes, fatura do mês e projeção de 12 meses
+- **Salário em mais de uma data**, com planejamento por pagamento
+- **Gasto semanal por pessoa** nas semanas reais do calendário (4, 5 ou 6 por mês), com saldo
+  passando de uma semana para a outra
+- **Vales** de refeição e de combustível controlados à parte
+- **Lista de compras compartilhada** com itens de sempre e total somando ao vivo; terminar a compra
+  desconta do vale
+- **Metas** do casal ou de cada um, com aportes e quanto guardar por mês
 
 ## Resultado
 
 - A planilha foi aposentada
 - Os dois editam ao mesmo tempo, de qualquer dispositivo
 - Hospedado no Firebase Hosting, sem servidor para manter
+- Cada push na `main` publica site e regras do Firestore pelo **GitHub Actions** em cerca de 2 minutos
 
 ## Aprendizados
 
