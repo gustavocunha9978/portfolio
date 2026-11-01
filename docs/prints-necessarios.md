@@ -51,6 +51,7 @@ Rode o script de seed da demo antes de printar.
 
 | Case                      | `cover.webp`                                          |
 | ------------------------- | ----------------------------------------------------- |
+| `carteira-investimentos`  | Início (patrimônio x CDI x IBOV) e aba Mercado        |
 | `orcamento-compartilhado` | Dois celulares com o mesmo orçamento sincronizado     |
 | `escalas-life`            | Escala do mês e tela de disponibilidade do voluntário |
 | `submita`                 | Tela de avaliação com a análise do PDF pela IA        |

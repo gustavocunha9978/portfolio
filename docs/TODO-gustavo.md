@@ -38,6 +38,8 @@ Os trechos `[TODO]` somem em produção; se a seção inteira ficar vazia, o tí
 - [ ] Submita: colocação no hackathon, nº de artigos ou avaliadores
 - [ ] Escalas Life: nº de voluntários e tempo economizado
 - [ ] Previsão de atoleiros: acurácia/F1 e nota ou retorno da banca
+- [ ] Escalas Life: confirmar quais itens de "Evolução do produto" foram seus para mover para "Minhas entregas"
+- [ ] Carteira: prints sem valores reais (use dados de exemplo) para trocar a capa ilustrativa
 
 ## 5. Case de Power BI
 
