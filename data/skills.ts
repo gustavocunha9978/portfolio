@@ -47,6 +47,8 @@ export const skillGroups: SkillGroup[] = [
         where: ["personal-manager", "submita", "maschio-soares-advogados"],
       },
       { name: "Express", level: "production", where: ["personal-manager", "submita"] },
+      { name: "Zod", level: "production", where: ["carteira-investimentos", "portfolio"] },
+      { name: "Auth.js / OAuth Google", level: "production", where: ["carteira-investimentos"] },
       {
         name: "REST APIs",
         level: "production",
@@ -76,18 +78,19 @@ export const skillGroups: SkillGroup[] = [
       {
         name: "Next.js",
         level: "production",
-        where: ["portfolio", "maschio-soares-advogados", "submita"],
+        where: ["carteira-investimentos", "portfolio", "maschio-soares-advogados", "submita"],
       },
       {
         name: "Tailwind CSS",
         level: "production",
-        where: ["maschio-soares-advogados", "broadcast"],
+        where: ["carteira-investimentos", "maschio-soares-advogados", "broadcast"],
       },
       {
         name: "Vite",
         level: "production",
         where: ["contagem-pessoas-igreja", "orcamento-compartilhado", "escalas-life"],
       },
+      { name: "shadcn/ui", level: "production", where: ["carteira-investimentos"] },
       { name: "WordPress (temas)", level: "production", where: ["maschio-soares-advogados"] },
       { name: "Vue", level: "learning" },
     ],
@@ -98,7 +101,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "React Native", level: "production", where: ["personal-manager"] },
       { name: "Expo / EAS", level: "production", where: ["personal-manager"] },
-      { name: "PWA", level: "production", where: ["personal-manager"] },
+      { name: "PWA", level: "production", where: ["personal-manager", "escalas-life"] },
       { name: "Flutter", level: "learning" },
     ],
   },
@@ -118,7 +121,7 @@ export const skillGroups: SkillGroup[] = [
       {
         name: "Recharts",
         level: "production",
-        where: ["contagem-pessoas-igreja", "orcamento-compartilhado"],
+        where: ["carteira-investimentos", "contagem-pessoas-igreja", "orcamento-compartilhado"],
       },
     ],
   },
@@ -160,14 +163,14 @@ export const skillGroups: SkillGroup[] = [
       {
         name: "GitHub Actions (CI/CD)",
         level: "production",
-        where: ["portfolio", "personal-manager"],
+        where: ["portfolio", "personal-manager", "orcamento-compartilhado", "escalas-life"],
       },
       { name: "Linux", level: "production", where: ["contagem-pessoas-igreja", "biopark"] },
       { name: "Traefik", level: "production", where: ["biopark"] },
       {
         name: "Vercel",
         level: "production",
-        where: ["portfolio", "maschio-soares-advogados", "escalas-life"],
+        where: ["carteira-investimentos", "portfolio", "maschio-soares-advogados", "escalas-life"],
       },
       { name: "Railway", level: "production", where: ["personal-manager"] },
       { name: "Cloudflare Tunnel", level: "production", where: ["contagem-pessoas-igreja"] },
@@ -182,7 +185,7 @@ export const skillGroups: SkillGroup[] = [
     title: { pt: "Qualidade & Testes", en: "Quality & Testing" },
     skills: [
       { name: "Jest", level: "production", where: ["personal-manager"] },
-      { name: "Vitest", level: "production", where: ["portfolio"] },
+      { name: "Vitest", level: "production", where: ["carteira-investimentos", "portfolio"] },
       { name: "Playwright", level: "production", where: ["portfolio"] },
       { name: "a11y (WCAG)", level: "production", where: ["portfolio"] },
     ],
@@ -194,9 +197,18 @@ export const skillGroups: SkillGroup[] = [
       {
         name: "PostgreSQL",
         level: "production",
-        where: ["personal-manager", "contagem-pessoas-igreja", "escalas-life"],
+        where: [
+          "personal-manager",
+          "carteira-investimentos",
+          "contagem-pessoas-igreja",
+          "escalas-life",
+        ],
       },
-      { name: "Prisma", level: "production", where: ["personal-manager", "submita"] },
+      {
+        name: "Prisma",
+        level: "production",
+        where: ["personal-manager", "carteira-investimentos", "submita"],
+      },
       { name: "Redis", level: "production", where: ["personal-manager"] },
       {
         name: "Firebase Firestore",
