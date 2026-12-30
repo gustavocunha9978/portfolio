@@ -32,7 +32,7 @@ export async function HomeView() {
       label: t("metrics.production"),
     },
     { value: projects.length, label: t("metrics.cases") },
-    { value: 194, label: t("metrics.tests") },
+    { value: 834, label: t("metrics.tests") },
   ];
 
   return (
