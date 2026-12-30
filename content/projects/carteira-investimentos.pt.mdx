@@ -1,7 +1,7 @@
 ---
 title: Carteira de investimentos
 slug: carteira-investimentos
-summary: App fullstack de investimentos com cotação automática, renda fixa calculada na curva, rentabilidade TWR contra CDI e Ibovespa, apuração de Imposto de Renda e um painel de mercado com 7 fontes de dados públicas.
+summary: App fullstack de finanças pessoais e investimentos com Open Finance, cotação automática, renda fixa na curva, rentabilidade TWR contra CDI e Ibovespa, Imposto de Renda, plano de gastos futuros e um painel de mercado com mais de 10 fontes de dados.
 category: [fullstack, dados-bi]
 stack:
   [
@@ -14,6 +14,7 @@ stack:
     Prisma 7,
     Auth.js,
     Zod,
+    Open Finance (Pluggy),
     Tailwind CSS,
     shadcn/ui,
     Recharts,
@@ -21,63 +22,91 @@ stack:
     Vercel Cron,
   ]
 role: Desenvolvedor Fullstack (projeto pessoal)
-period: out 2026
+period: out–dez 2026
 status: produção
 visibility: privado
 cover: /images/projects/carteira-investimentos/cover.svg
 gallery: []
 metrics:
-  ["144 testes automatizados", "7 fontes de dados públicas", "13 modelos no banco", "11 módulos"]
+  [
+    "834 testes automatizados",
+    "41 modelos no banco",
+    "Open Finance integrado",
+    "+10 fontes de dados",
+  ]
 featured: true
 order: 2
 ---
 
 ## Problema
 
-Quem começa a investir espalha a informação entre corretora, planilha e site de notícia. Na hora do
-Imposto de Renda ninguém sabe o preço médio de cada ativo, a renda fixa aparece só pelo valor
-aplicado e não dá para responder a pergunta mais simples: **a carteira está rendendo mais que o CDI?**
+Quem começa a investir espalha a informação entre banco, corretora, planilha e site de notícia. Na
+hora do Imposto de Renda ninguém sabe o preço médio de cada ativo, a renda fixa aparece só pelo
+valor aplicado, o gasto real do mês fica escondido em vários extratos e não dá para responder a
+pergunta mais simples: **quanto sobra para investir, e isso está rendendo mais que o CDI?**
 
 ## Solução
 
 Um app web em **Next.js 16** (App Router, Server Components e Server Actions) com **PostgreSQL no
-Neon** via **Prisma 7** e login **Auth.js com Google** restrito a uma lista de e-mails. Os
-lançamentos são manuais e as cotações chegam sozinhas, atualizadas por um **Vercel Cron** em dias
-úteis.
+Neon** via **Prisma 7** e login **Auth.js com Google** restrito a uma lista de e-mails, com dados
+separados por conta. Rotinas do **Vercel Cron** atualizam cotações, bancos e indicadores.
+
+### Investimentos
 
 - **Ativos**: ações, FIIs, ETFs, BDRs, cripto e exterior, com preço médio (taxas incluídas), bloqueio
-  de venda maior que o saldo e ativos em dólar convertidos pela cotação de cada operação
+  de venda maior que o saldo, ativos em dólar convertidos pela cotação de cada operação e
+  **importação dos extratos da B3** com prévia antes de gravar
 - **Renda fixa na curva**: CDB, LCI/LCA, CRI/CRA, debêntures, Tesouro e poupança atualizados com CDI,
-  Selic e IPCA do Banco Central, com IR regressivo estimado
-- **Rentabilidade TWR** contra CDI e Ibovespa, proventos com yield on cost, alocação alvo com sugestão
-  de aporte sem vender e metas com previsão de data
+  Selic e IPCA do Banco Central, com IR regressivo estimado e comparador de **onde rende mais**
+- **Rentabilidade TWR** contra CDI e Ibovespa, evolução do patrimônio, projeção de independência
+  financeira e **modo discreto** que esconde os valores
+- **Proventos** com yield on cost, proventos anunciados registrados em um toque e renda passiva
+- **Análise**: lista de observação por classe, preço-teto (Bazin), setores, comparação de ações,
+  agenda de resultados e comunicados da CVM
 - **Imposto de Renda**: apuração mensal com isenções, compensação de prejuízo, IRRF, DARF com acúmulo
   abaixo de R$ 10, exterior anual (Lei 14.754/2023) e Bens e Direitos
-- **Mercado**: juros, inflação, bolsa, câmbio, mundo, cripto e Boletim Focus, cada indicador com o
-  efeito explicado na carteira do usuário, agenda do Copom e do IBGE e um simulador de **onde rende
-  mais na renda fixa**
-- **Reserva de emergência**, guia **Por onde começar** e aba **Como investir**, educativos e sem
-  indicar instituição ou ativo
-- **LGPD**: exportação de todos os dados em JSON e exclusão total da conta
+- **Mercado**: juros, inflação, bolsa, câmbio, mundo, cripto, Boletim Focus, top 10 do Ibovespa e do
+  IFIX, notícias do dia e cada indicador com o efeito explicado na carteira do usuário
+
+### Dinheiro do dia a dia
+
+- **Open Finance pelo Pluggy**: contas, cartões e transações dos bancos puxados todo dia, com botão
+  de atualizar agora e logos dos bancos
+- **Painel de gastos**: sobra da quinzena, categorias, 12 meses, entradas × saídas, assinaturas
+  sugeridas (o usuário confirma) e alertas de gasto fora do normal
+- **Reserva de emergência** calculada com o gasto médio real dos bancos
+- **Plano de gastos futuros** (viagens, compras grandes) com quando começar a guardar, depósitos e
+  retiradas e o valor guardado rendendo
+- **Integração com o [Orçamento compartilhado](/pt/projetos/orcamento-compartilhado)**: a sobra do mês
+  vira sugestão de aporte e os gastos dos bancos entram nos gastos semanais; os duvidosos pedem
+  confirmação antes
+- **Plano de organização financeira** em passos e **resumos diários de abertura e fechamento**
+  gerados por um agente externo e exibidos no app, com histórico de 30 dias
+
+### Interface
+
+Visual com "cara de app de banco": barra inferior flutuante que encolhe ao rolar, topo fixo com
+título que encolhe, deslizar entre abas, menu de ações com toque longo e telas redesenhadas para
+celular e computador.
 
 ```mermaid
 flowchart LR
   U[Usuário] -->|Google OAuth| APP[Next.js · Server Actions]
   APP --> DB[(PostgreSQL · Neon)]
   CRON[Vercel Cron] --> APP
-  APP --> BR[brapi · B3]
+  APP --> PL[Pluggy · Open Finance]
+  APP --> BR[B3 · brapi]
   APP --> BC[Banco Central · SGS e Focus]
-  APP --> CG[CoinGecko]
-  APP --> FH[Finnhub · EUA]
-  APP --> YF[Yahoo · índices]
-  APP --> IB[IBGE · agenda]
+  APP --> CVM[CVM · dados abertos]
+  APP --> EXT[CoinGecko · Finnhub · Yahoo · IBGE]
+  APP <--> ORC[Orçamento compartilhado · Firestore]
 ```
 
 ## Resultado
 
-- No ar na Vercel, com migrations aplicadas no próprio build
-- **144 testes** (Vitest) em 19 arquivos cobrindo preço médio, IR, renda fixa, TWR, rebalanceamento,
-  simuladores e os leitores das APIs externas
+- No ar na Vercel desde outubro de 2026, com **34 migrations** aplicadas no próprio build
+- **834 testes** (Vitest) em 103 arquivos cobrindo preço médio, IR, renda fixa, TWR, Open Finance,
+  importação da B3, gastos futuros e os leitores das APIs externas
 - Regras financeiras em funções puras, separadas do banco e da interface
 - Variáveis de ambiente e respostas de API validadas com **Zod**: se uma fonte muda de formato, o
   indicador some em vez de mostrar número errado
@@ -91,6 +120,14 @@ Ibovespa usa **rentabilidade ponderada pelo tempo (TWR)**: o retorno de cada dia
 líquido do dia e os retornos são encadeados por produto, em O(n). Um snapshot diário do patrimônio,
 gravado pelo cron, alimenta a série.
 
+### Open Finance sem duplicar nem inventar gasto
+
+Transação pendente, parcela, estorno e transferência entre contas do mesmo dono aparecem de jeitos
+diferentes em cada banco. A importação é idempotente pelo id da transação, desconta o pendente do
+saldo, conta só a parcela do mês e separa o que é investimento do que é gasto. Ao mandar gastos
+para o orçamento, o que é ambíguo (combustível, compras acima de um limite) espera a confirmação
+do usuário em vez de entrar sozinho.
+
 ### Imposto de Renda em um lugar só
 
 Alíquotas, limites de isenção e códigos de DARF ficam centralizados num único módulo, com a lei de
@@ -99,13 +136,14 @@ que foi afetado.
 
 ### Fontes gratuitas instáveis
 
-Sete fontes diferentes, algumas não oficiais e com limite de requisição. Cada leitor é uma função
-pura que valida a resposta com Zod e nunca acessa a rede, então dá para testar com respostas
-gravadas. Na tela, cada indicador falha de forma isolada sem derrubar a página.
+Mais de dez fontes, algumas não oficiais e com limite de requisição. Cada leitor é uma função pura
+que valida a resposta com Zod e nunca acessa a rede, então dá para testar com respostas gravadas.
+Na tela, cada indicador falha de forma isolada sem derrubar a página.
 
 ## Aprendizados
 
 - Em app financeiro, cálculo puro e testado vale mais que tela bonita: o número precisa estar certo
   antes de qualquer gráfico.
-- Mostrar o "porquê" de cada indicador ensina mais do que só mostrar o valor.
+- Dado bancário real é bagunçado: idempotência e confirmação humana nos casos duvidosos evitam
+  número errado no fim do mês.
 - Dado externo é entrada não confiável, mesmo quando vem de órgão oficial.

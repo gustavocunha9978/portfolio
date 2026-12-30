@@ -1,7 +1,7 @@
 ---
 title: Investment portfolio tracker
 slug: carteira-investimentos
-summary: Full-stack investing app with automatic quotes, fixed income valued on its accrual curve, time-weighted returns against CDI and Ibovespa, Brazilian income-tax calculation and a market dashboard fed by 7 public data sources.
+summary: Full-stack personal finance and investing app with Open Finance, automatic quotes, fixed income on its accrual curve, time-weighted returns against CDI and Ibovespa, Brazilian income tax, a future-spending plan and a market dashboard fed by 10+ data sources.
 category: [fullstack, dados-bi]
 stack:
   [
@@ -14,6 +14,7 @@ stack:
     Prisma 7,
     Auth.js,
     Zod,
+    Open Finance (Pluggy),
     Tailwind CSS,
     shadcn/ui,
     Recharts,
@@ -21,63 +22,87 @@ stack:
     Vercel Cron,
   ]
 role: Full-stack Developer (personal project)
-period: Oct 2026
+period: Oct–Dec 2026
 status: produção
 visibility: privado
 cover: /images/projects/carteira-investimentos/cover.svg
 gallery: []
-metrics: ["144 automated tests", "7 public data sources", "13 database models", "11 modules"]
+metrics:
+  ["834 automated tests", "41 database models", "Open Finance integrated", "10+ data sources"]
 featured: true
 order: 2
 ---
 
 ## Problem
 
-New investors scatter their information across a broker, a spreadsheet and news sites. At tax time
-nobody knows the average cost of each asset, fixed income only shows the amount invested, and the
-simplest question has no answer: **is the portfolio beating the CDI rate?**
+New investors scatter their information across banks, a broker, a spreadsheet and news sites. At
+tax time nobody knows the average cost of each asset, fixed income only shows the amount invested,
+real monthly spending hides across several statements, and the simplest question has no answer:
+**how much is left to invest, and is it beating the CDI rate?**
 
 ## Solution
 
 A **Next.js 16** web app (App Router, Server Components and Server Actions) with **PostgreSQL on
-Neon** through **Prisma 7**, and **Auth.js Google sign-in** restricted to an allow-list of e-mails.
-Trades are entered by hand and quotes arrive on their own, refreshed by a **Vercel Cron** job on
-business days.
+Neon** through **Prisma 7**, and **Auth.js Google sign-in** restricted to an allow-list of e-mails,
+with data separated per account. **Vercel Cron** jobs refresh quotes, banks and indicators.
+
+### Investing
 
 - **Assets**: Brazilian stocks, REITs (FIIs), ETFs, BDRs, crypto and US assets, with average cost
-  (fees included), a guard against selling more than you hold and USD assets converted at each
-  trade's exchange rate
+  (fees included), a guard against selling more than you hold, USD assets converted at each trade's
+  rate and **B3 statement import** with a preview before saving
 - **Fixed income on the accrual curve**: CDBs, LCI/LCA, CRI/CRA, debentures, Treasury bonds and
-  savings, updated with CDI, Selic and IPCA from the Central Bank, with estimated regressive tax
-- **Time-weighted returns** against CDI and Ibovespa, dividends with yield on cost, target
-  allocation with "where to invest next" without selling, and goals with a projected date
-- **Income tax**: monthly calculation with exemptions, loss carry-forward, withholding, tax slips
-  that roll over below R$ 10, annual foreign-asset tax (Law 14,754/2023) and the assets statement
-- **Market**: rates, inflation, stocks, FX, global markets, crypto and the Focus survey, each
-  indicator explaining its effect on the user's own portfolio, the Copom and IBGE calendar, and a
-  **"where does fixed income pay more"** simulator
-- **Emergency fund**, a **Where to start** guide and a **How to invest** tab, educational and never
-  recommending an institution or asset
-- **Privacy (LGPD)**: export all data as JSON and delete the account entirely
+  savings, updated with CDI, Selic and IPCA from the Central Bank, with estimated regressive tax and a
+  **where does it pay more** comparison
+- **Time-weighted returns** against CDI and Ibovespa, net-worth history, a financial-independence
+  projection and a **discreet mode** that hides the values
+- **Dividends** with yield on cost, announced dividends recorded in one tap and passive income
+- **Analysis**: watchlist per asset class, Bazin ceiling price, sectors, stock comparison, earnings
+  calendar and CVM filings
+- **Income tax**: monthly calculation with exemptions, loss carry-forward, withholding, tax slips that
+  roll over below R$ 10, annual foreign-asset tax (Law 14,754/2023) and the assets statement
+- **Market**: rates, inflation, stocks, FX, global markets, crypto, the Focus survey, Ibovespa and
+  IFIX top 10, daily news, and each indicator explaining its effect on the user's own portfolio
+
+### Everyday money
+
+- **Open Finance through Pluggy**: bank accounts, cards and transactions pulled every day, with a
+  refresh-now button and bank logos
+- **Spending dashboard**: what is left this fortnight, categories, 12 months, money in × money out,
+  suggested subscriptions (the user confirms) and alerts for unusual spending
+- **Emergency fund** sized from real average spending in the banks
+- **Future-spending plan** (trips, big purchases) with when to start saving, deposits and
+  withdrawals, and the saved amount earning interest
+- **Integration with the [Shared budget](/en/projects/orcamento-compartilhado)**: the month's surplus
+  becomes an investing suggestion and bank expenses flow into weekly spending; ambiguous ones wait for
+  confirmation
+- **Step-by-step financial organization plan** and **daily opening and closing summaries** produced
+  by an external agent and shown in the app, with a 30-day history
+
+### Interface
+
+A "banking app" look: a floating bottom bar that shrinks on scroll, a sticky header with a
+collapsing title, swipe between tabs, a long-press action menu and screens redesigned for phone
+and desktop.
 
 ```mermaid
 flowchart LR
   U[User] -->|Google OAuth| APP[Next.js · Server Actions]
   APP --> DB[(PostgreSQL · Neon)]
   CRON[Vercel Cron] --> APP
-  APP --> BR[brapi · B3]
+  APP --> PL[Pluggy · Open Finance]
+  APP --> BR[B3 · brapi]
   APP --> BC[Central Bank · SGS and Focus]
-  APP --> CG[CoinGecko]
-  APP --> FH[Finnhub · US]
-  APP --> YF[Yahoo · indices]
-  APP --> IB[IBGE · calendar]
+  APP --> CVM[CVM · open data]
+  APP --> EXT[CoinGecko · Finnhub · Yahoo · IBGE]
+  APP <--> ORC[Shared budget · Firestore]
 ```
 
 ## Outcome
 
-- Live on Vercel, with migrations applied during the build
-- **144 tests** (Vitest) across 19 files covering average cost, tax, fixed income, TWR,
-  rebalancing, simulators and the external API readers
+- Live on Vercel since October 2026, with **34 migrations** applied during the build
+- **834 tests** (Vitest) across 103 files covering average cost, tax, fixed income, TWR, Open Finance,
+  B3 import, future spending and the external API readers
 - Financial rules written as pure functions, separate from the database and the UI
 - Environment variables and API responses validated with **Zod**: if a source changes its format,
   the indicator disappears instead of showing a wrong number
@@ -91,6 +116,14 @@ Ibovespa uses **time-weighted return (TWR)**: each day's return removes that day
 and daily returns are chained by multiplication, in O(n). A daily snapshot written by the cron job
 feeds the series.
 
+### Open Finance without duplicated or invented spending
+
+Pending transactions, instalments, refunds and transfers between the same person's accounts look
+different in every bank. The import is idempotent on the transaction id, subtracts pending amounts
+from the balance, counts only this month's instalment and keeps investments apart from spending.
+When expenses are sent to the budget, ambiguous ones (fuel, purchases above a threshold) wait for
+the user's confirmation instead of going in on their own.
+
 ### Income tax in one place
 
 Rates, exemption limits and tax-slip codes live in a single module, with the source law noted next
@@ -99,7 +132,7 @@ affected.
 
 ### Unreliable free data sources
 
-Seven different sources, some unofficial and rate-limited. Each reader is a pure function that
+More than ten sources, some unofficial and rate-limited. Each reader is a pure function that
 validates the payload with Zod and never touches the network, so it can be tested against recorded
 responses. On screen, each indicator fails on its own without taking the page down.
 
@@ -107,5 +140,6 @@ responses. On screen, each indicator fails on its own without taking the page do
 
 - In a financial app, pure and tested calculations matter more than a pretty screen: the number has
   to be right before any chart.
-- Explaining why an indicator matters teaches more than showing its value.
+- Real bank data is messy: idempotency and a human check on ambiguous cases keep the month-end
+  number honest.
 - External data is untrusted input, even when it comes from a government source.
