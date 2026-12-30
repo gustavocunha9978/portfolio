@@ -40,6 +40,8 @@ Os trechos `[TODO]` somem em produção; se a seção inteira ficar vazia, o tí
 - [ ] Previsão de atoleiros: acurácia/F1 e nota ou retorno da banca
 - [ ] Escalas Life: confirmar quais itens de "Evolução do produto" foram seus para mover para "Minhas entregas"
 - [ ] Carteira: prints sem valores reais (use dados de exemplo) para trocar a capa ilustrativa
+- [ ] Sistema jurídico e agendamento da SB Inovações: confirmar com os clientes se podem aparecer pelo nome e com prints
+- [ ] App de cuidados do bebê (repo josue): decidir se entra no portfólio; ficou de fora por ter dados de saúde da família
 
 ## 5. Case de Power BI
 

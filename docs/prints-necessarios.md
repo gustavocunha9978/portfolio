@@ -49,16 +49,19 @@ Rode o script de seed da demo antes de printar.
 
 ## Demais cases
 
-| Case                      | `cover.webp`                                          |
-| ------------------------- | ----------------------------------------------------- |
-| `carteira-investimentos`  | Início (patrimônio x CDI x IBOV) e aba Mercado        |
-| `orcamento-compartilhado` | Dois celulares com o mesmo orçamento sincronizado     |
-| `escalas-life`            | Escala do mês e tela de disponibilidade do voluntário |
-| `submita`                 | Tela de avaliação com a análise do PDF pela IA        |
-| `broadcast`               | Tela principal do app                                 |
-| `previsao-atoleiros`      | Mapa/imagem de satélite com a previsão de risco       |
-| `dashboard-bi`            | Ver `docs/roteiro-dashboard-bi.md`                    |
-| `migracao-rpa-python`     | **Sem print**: é confidencial. Mantenha a ilustração  |
+| Case                       | `cover.webp`                                                      |
+| -------------------------- | ----------------------------------------------------------------- |
+| `carteira-investimentos`   | Início (patrimônio x CDI x IBOV) e aba Mercado                    |
+| `sistema-juridico`         | Início com prazos da semana (dados fictícios, sem clientes reais) |
+| `agendamento-sb-inovacoes` | Página de agendamento e painel do técnico no celular              |
+| `rumo`                     | Comparação de avião, carro e ônibus com o mapa                    |
+| `orcamento-compartilhado`  | Dois celulares com o mesmo orçamento sincronizado                 |
+| `escalas-life`             | Escala do mês e tela de disponibilidade do voluntário             |
+| `submita`                  | Tela de avaliação com a análise do PDF pela IA                    |
+| `broadcast`                | Tela principal do app                                             |
+| `previsao-atoleiros`       | Mapa/imagem de satélite com a previsão de risco                   |
+| `dashboard-bi`             | Ver `docs/roteiro-dashboard-bi.md`                                |
+| `migracao-rpa-python`      | **Sem print**: é confidencial. Mantenha a ilustração              |
 
 ## Foto de perfil
 
