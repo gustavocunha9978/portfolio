@@ -14,6 +14,9 @@ stack:
     Recharts,
     jsPDF,
     GitHub Actions,
+    PWA,
+    Web Push,
+    Vitest,
   ]
 role: Developer
 period: 2026
@@ -21,9 +24,15 @@ status: produção
 visibility: privado
 cover: /images/projects/orcamento-compartilhado/cover.svg
 gallery: []
-metrics: ["Real-time sync", "PDF export", "Auto-deploy on every push"]
+metrics:
+  [
+    "163 automated tests",
+    "Real-time sync",
+    "Daily phone notifications",
+    "Auto-deploy on every push",
+  ]
 featured: false
-order: 8
+order: 11
 ---
 
 ## Problem
@@ -50,6 +59,15 @@ version conflicts.
 - **Shared shopping list** with usual items and a live running total; finishing the trip deducts it
   from the meal voucher
 - **Savings goals** for the couple or each person, with deposits and a monthly target
+- **Grocery receipts from the NFC-e QR code**: scan the receipt and the items are added, with
+  purchase and price history and payment from either person's meal voucher or both
+- **Future spending** with a saving priority order and a **"can I afford it?"** simulator on the
+  cards and dashboard
+- **Unusual-spending alerts**, trends per category and each new month created from the previous one
+- **Notification centre with a daily push** to the phone, sent by a GitHub Actions schedule
+- **Integration with the [Investment tracker](/en/projects/carteira-investimentos)**: shows the
+  emergency fund and receives bank expenses coming from Open Finance
+- **Backup and restore** with a weekly reminder and a **mode that hides the values**
 
 ## Result
 
@@ -57,6 +75,9 @@ version conflicts.
 - Both edit at the same time, from any device
 - Hosted on Firebase Hosting, no server to maintain
 - Every push to `main` deploys the site and Firestore rules through **GitHub Actions** in about 2 minutes
+- **163 tests** (Vitest), including Firestore security-rule tests, with every write validated both in
+  the app and in the rules
+- Each tab loads on demand, so the app opens faster
 
 ## Lessons learned
 

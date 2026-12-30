@@ -14,6 +14,9 @@ stack:
     Recharts,
     jsPDF,
     GitHub Actions,
+    PWA,
+    Web Push,
+    Vitest,
   ]
 role: Desenvolvedor
 period: 2026
@@ -21,9 +24,15 @@ status: produção
 visibility: privado
 cover: /images/projects/orcamento-compartilhado/cover.svg
 gallery: []
-metrics: ["Sincronização em tempo real", "Exportação em PDF", "Deploy automático a cada push"]
+metrics:
+  [
+    "163 testes automatizados",
+    "Sincronização em tempo real",
+    "Avisos diários no celular",
+    "Deploy automático a cada push",
+  ]
 featured: false
-order: 8
+order: 11
 ---
 
 ## Problema
@@ -50,6 +59,16 @@ com `onSnapshot`, então uma alteração feita num celular aparece no outro na h
 - **Lista de compras compartilhada** com itens de sempre e total somando ao vivo; terminar a compra
   desconta do vale
 - **Metas** do casal ou de cada um, com aportes e quanto guardar por mês
+- **Nota do mercado pelo QR Code da NFC-e**: escaneia o cupom e lança os itens, com histórico de
+  compras e de preços e pagamento com o vale de um, do outro ou dos dois
+- **Gastos futuros** com ordem de prioridade para guardar e simulador **"posso comprar?"** nos
+  cartões e no dashboard
+- **Alertas de gasto fora do normal**, evolução por categoria e o mês novo criado sozinho a partir
+  do anterior
+- **Central de avisos com push diário** no celular, enviado por um agendamento no GitHub Actions
+- **Integração com a [Carteira de investimentos](/pt/projetos/carteira-investimentos)**: mostra a
+  reserva de emergência e recebe os gastos dos bancos vindos do Open Finance
+- **Backup e restauração** dos dados com lembrete semanal e **modo para esconder os valores**
 
 ## Resultado
 
@@ -57,6 +76,9 @@ com `onSnapshot`, então uma alteração feita num celular aparece no outro na h
 - Os dois editam ao mesmo tempo, de qualquer dispositivo
 - Hospedado no Firebase Hosting, sem servidor para manter
 - Cada push na `main` publica site e regras do Firestore pelo **GitHub Actions** em cerca de 2 minutos
+- **163 testes** (Vitest), incluindo testes das regras do Firestore, e tudo que é gravado validado
+  tanto no app quanto nas regras
+- Cada aba carrega sob demanda, deixando a abertura do app mais rápida
 
 ## Aprendizados
 
