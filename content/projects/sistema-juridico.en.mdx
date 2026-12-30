@@ -1,0 +1,110 @@
+---
+title: Law firm management system
+slug: sistema-juridico
+summary: Internal system for a law firm with server-side deadline counting, a daily search of Brazil's national electronic court gazette, full billing, two-factor login, role-based permissions and AI (Claude) that explains court notices and drafts filings in Word.
+category: [fullstack]
+stack:
+  [
+    Next.js 16,
+    TypeScript,
+    React 19,
+    PostgreSQL,
+    Supabase,
+    Prisma 7,
+    Auth.js,
+    TOTP (2FA),
+    Zod,
+    Anthropic API,
+    docx,
+    Tailwind CSS 4,
+    Vitest,
+    Vercel Cron,
+  ]
+role: Full-stack Developer (freelance)
+period: Dec 2026
+status: em andamento
+visibility: privado
+cover: /images/projects/sistema-juridico/cover.svg
+gallery: []
+metrics:
+  ["374 automated tests", "38 database models", "4 access roles", "Up to R$ 100/month to run"]
+featured: true
+order: 3
+---
+
+## Problem
+
+The [Maschio & Soares](/en/projects/maschio-soares-advogados) law firm, whose website I had already
+built, tracked deadlines, cases and fees across spreadsheets, calendars and e-mail. Missing a
+procedural deadline is the most expensive mistake in legal practice, and checking the official
+gazette every day, bar number by bar number, takes time away from the actual cases.
+
+## Solution
+
+A **Next.js 16** web app with **PostgreSQL on Supabase** through **Prisma 7**, hosted on Vercel in
+the São Paulo region, built from scratch after gathering requirements with the firm.
+
+- **Deadlines**: day-by-day counting from the gazette's publication date, with holidays, court
+  recess and suspensions per court and district. Only a lawyer confirms, and the server recomputes
+  the count before scheduling. The home screen shows today's and this week's deadlines, with an
+  internal date 2 business days earlier
+- **Gazette search**: every day at 7 a.m. the system queries the public API of the **national
+  electronic court gazette (CNJ)** by each lawyer's bar number and name and by active case numbers.
+  Notices that match a case go to "To review"; the rest wait in "No case", where a case can be created
+  already filled in
+- **Cases and clients**: progress, hearings, pending tasks and scanned documents
+- **Billing**: instalments, monthly retainers, success fees, court-awarded fees, reimbursable costs,
+  client funds with a PDF statement, fee splits between lawyers, office expenses and month-end
+  closing. Payment requests with a **Pix copy-and-paste code** built to the Central Bank standard and
+  PDF receipts
+- **AI on the case (Claude)**: explains court notices and suggests the deadline, answers questions
+  from the case data and files, and **drafts filings in the style of the firm's templates**, delivered
+  in Word with the firm's letterhead
+- **Team**: invite links, vacations with a substitute who gets access only for that period, workload
+  and an audit trail of who did what
+
+## Outcome
+
+- **374 tests** (Vitest) across 25 files, including integration tests against a separate test
+  database
+- **38 models** and 12 migrations in the database
+- Infrastructure on Vercel's and Supabase's free tiers; only the AI costs money, with a configurable
+  monthly cap
+- Daily encrypted database backup
+
+## Technical challenges
+
+### Who can see each case
+
+There are four roles (lawyer, secretary, intern and administrator) and overlapping rules: vacation
+substitutes, people who "see every case", interns who never see money, and administrators who
+manage the team but cannot open cases or AI conversations. Role rules live in one module and the
+case filter in another, and **every case query goes through that filter on the server**. That
+closes the door on IDOR: changing the id in the URL never reveals someone else's case.
+
+### Protecting sensitive data
+
+Mandatory two-factor login with an authenticator app, recovery codes and a trusted device for 30
+days. Progressive lockout after 5 wrong passwords or codes. Tax IDs, ID cards, documents and the
+authenticator secret are **encrypted in the database**. The client's name is never sent to the AI.
+
+### Money without rounding errors
+
+Every amount is an integer number of cents from the form to the database, and the database rejects
+zero or negative values. Leftover cents from an instalment split go into the first ones, a due date
+on the 31st falls on the last day of shorter months, and a wrong entry is reversed, never deleted.
+
+### AI that doesn't make up case law
+
+What the AI doesn't know becomes `[fill in: ...]`, and wherever case law would go it leaves
+`[check: ...]` for the lawyer. Until someone marks the filing as reviewed, the Word file carries a
+draft warning. The case material is cached for 5 minutes at Anthropic, which makes follow-up
+questions cheaper.
+
+## Lessons
+
+- In a legal system, the server is the only source of truth for deadlines: the screen may be wrong,
+  the final count may not.
+- Modelling permissions well from day one avoids rewriting half the system the first time someone
+  says "but the secretary needs to see this".
+- AI in a professional setting has to make clear what is a draft and what a person has reviewed.

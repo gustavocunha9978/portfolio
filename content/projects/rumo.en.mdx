@@ -1,0 +1,78 @@
+---
+title: Rumo, travel cost comparison
+slug: rumo
+summary: Web app that estimates and compares the cost of a trip by plane, car and bus using real route, toll, fuel-price, exchange-rate and weather data, builds a day-by-day itinerary and works offline, all for R$ 0 a month.
+category: [fullstack]
+stack:
+  [
+    Next.js 16,
+    TypeScript,
+    React 19,
+    Firebase Auth,
+    Firestore,
+    MapLibre,
+    OpenStreetMap,
+    Gemini API,
+    Zod,
+    Tailwind CSS 4,
+    PWA,
+    Vitest,
+    Vercel,
+  ]
+role: Full-stack Developer (personal project)
+period: Dec 2026
+status: em andamento
+visibility: privado
+cover: /images/projects/rumo/cover.svg
+gallery: []
+metrics: ["77 automated tests", "3 ways to travel", "R$ 0/month to run", "Works offline"]
+featured: false
+order: 12
+---
+
+## Problem
+
+Deciding how a family should travel is never just the ticket price: there is fuel, tolls, lodging,
+food, car rental and the time each option takes. That comparison usually lives in a dozen browser
+tabs and a spreadsheet nobody keeps up to date.
+
+## Solution
+
+A **Next.js 16** app with Google sign-in through **Firebase** and trips saved in **Firestore**, synced
+between the family's phones. The user describes the trip (free text works too) and the app compares
+the three options side by side.
+
+- **Car**: real routes (Valhalla and openrouteservice), tolls with actual fares, consumption and fuel
+  prices from Brazil's ANP, stops along the way
+- **Plane and bus**: flight and hotel prices through SerpApi when the key is set; anything without a
+  source is labelled as an **Estimate**
+- **Destination**: Central Bank exchange rates, historical weather, a **MapLibre** map and attractions
+- **Day-by-day itinerary**, a trip summary and a recommendation for the cheapest option
+- **Demo mode** with no sign-in and no keys, with trips saved only on the device
+- Installable **PWA** that works offline
+
+## Outcome
+
+- **77 tests** (Vitest), including Firestore security-rule tests
+- **R$ 0 a month** and no service that requires a credit card
+- Every source is optional: without a key, the app moves to the next source instead of breaking
+
+## Technical challenges
+
+### Cascading data sources
+
+Each piece of data (route, price, weather) has an ordered list of providers. The app tries the first,
+falls back to the next if a key is missing or the quota runs out, and shows where each number came
+from. That way the user knows what is a real price and what is an estimate.
+
+### Truly free
+
+The constraint was to spend nothing and register no credit card. That drove every choice:
+OpenStreetMap instead of a paid maps API, Firebase on the Spark plan, and web search only when the
+free keys are configured, with the remaining usage shown in settings.
+
+## Lessons
+
+- Showing where each number came from (real or estimated) is worth more than a polished total with
+  no context.
+- Designing to degrade gracefully from day one keeps the app useful even with no keys at all.

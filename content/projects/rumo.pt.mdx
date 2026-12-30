@@ -1,0 +1,78 @@
+---
+title: Rumo, comparador de custo de viagem
+slug: rumo
+summary: App web que estima e compara o custo de uma viagem de avião, carro e ônibus com dados reais de rota, pedágio, combustível da ANP, câmbio e clima, monta o roteiro por dia e funciona offline, tudo com custo de R$ 0 por mês.
+category: [fullstack]
+stack:
+  [
+    Next.js 16,
+    TypeScript,
+    React 19,
+    Firebase Auth,
+    Firestore,
+    MapLibre,
+    OpenStreetMap,
+    Gemini API,
+    Zod,
+    Tailwind CSS 4,
+    PWA,
+    Vitest,
+    Vercel,
+  ]
+role: Desenvolvedor Fullstack (projeto pessoal)
+period: dez 2026
+status: em andamento
+visibility: privado
+cover: /images/projects/rumo/cover.svg
+gallery: []
+metrics:
+  ["77 testes automatizados", "3 meios de transporte", "Custo de R$ 0/mês", "Funciona offline"]
+featured: false
+order: 12
+---
+
+## Problema
+
+Para decidir como viajar em família, a conta nunca é só a passagem: entra combustível, pedágio,
+hospedagem, comida, aluguel de carro e o tempo de cada opção. Essa comparação costuma ficar em
+várias abas de navegador e numa planilha que ninguém atualiza.
+
+## Solução
+
+Um app em **Next.js 16** com login Google pelo **Firebase** e viagens salvas no **Firestore**,
+sincronizadas entre os celulares da família. O usuário descreve a viagem (inclusive em texto livre)
+e o app compara as três opções lado a lado.
+
+- **Carro**: rota real (Valhalla e openrouteservice), pedágio com tarifa, consumo e preço do
+  combustível da ANP, paradas no caminho
+- **Avião e ônibus**: preços de voo e hotel pela SerpApi quando a chave está configurada; o que não
+  tem fonte aparece marcado como **Estimativa**
+- **Destino**: câmbio do Banco Central, clima histórico, mapa com **MapLibre** e atrações
+- **Roteiro por dia**, resumo da viagem e recomendação da opção mais em conta
+- **Modo de demonstração** sem login e sem nenhuma chave, com as viagens salvas só no aparelho
+- **PWA** instalável que funciona sem internet
+
+## Resultado
+
+- **77 testes** (Vitest), incluindo testes das regras do Firestore
+- **Custo de R$ 0 por mês** e nenhum serviço que exija cartão de crédito
+- Cada fonte é opcional: sem uma chave, o app passa para a próxima fonte em vez de quebrar
+
+## Desafios técnicos
+
+### Fontes em cascata
+
+Cada dado (rota, preço, clima) tem uma lista de provedores em ordem. O app tenta o primeiro, cai para
+o seguinte se faltar chave ou a cota acabar, e marca na tela de onde veio cada número. Assim o
+usuário sabe o que é preço real e o que é estimativa.
+
+### Gratuito de verdade
+
+A restrição era não gastar nada nem cadastrar cartão. Isso guiou a escolha de cada peça: OpenStreetMap
+em vez de API paga de mapas, Firebase no plano Spark, e a pesquisa na web só quando as chaves
+gratuitas estão configuradas, com o saldo de uso mostrado nos ajustes.
+
+## Aprendizados
+
+- Mostrar a origem de cada número (real ou estimado) vale mais do que um total bonito sem contexto.
+- Projetar para degradar com elegância desde o começo deixa o app útil mesmo sem nenhuma chave.

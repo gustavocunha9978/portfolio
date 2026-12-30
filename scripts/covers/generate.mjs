@@ -1404,6 +1404,218 @@ covers["carteira-investimentos"] = () => {
   return svg(browser(x, y, w, h, "carteira · início", nav + cards + chart + alloc + table));
 };
 
+// Sistema jurídico: agenda de prazos com a semana e a lista de publicações (ilustrativo, sem dados reais)
+covers["sistema-juridico"] = () => {
+  const x = 120;
+  const y = 90;
+  const w = 1360;
+  const h = 720;
+  const r = rng(23);
+  const nav = [
+    rect(x, y + 44, 220, h - 44, { fill: C.s2 }),
+    ...[0, 1, 2, 3, 4, 5, 6].map((i) =>
+      g(
+        [
+          rect(x + 24, y + 86 + i * 52, 18, 18, { rx: 9, fill: i === 0 ? C.blue : C.s3 }),
+          sk(x + 54, y + 90 + i * 52, 80 + Math.round(r() * 50), 10, i === 0 ? C.ink1 : C.ink3),
+        ].join(""),
+      ),
+    ),
+  ].join("");
+  const cx = x + 260;
+  // Prazos de hoje
+  const hoje = [0, 1, 2]
+    .map((i) =>
+      g(
+        [
+          card(cx + i * 360, y + 80, 330, 130, { rx: 18 }),
+          rect(cx + 24 + i * 360, y + 104, 70, 22, {
+            rx: 11,
+            fill: [C.red, C.amber, C.blue][i],
+            opacity: 0.18,
+          }),
+          sk(cx + 24 + i * 360, y + 144, 220, 14, C.ink1),
+          sk(cx + 24 + i * 360, y + 174, 150, 10, C.ink3),
+        ].join(""),
+      ),
+    )
+    .join("");
+  // Semana
+  const gy = y + 240;
+  const dias = ["seg", "ter", "qua", "qui", "sex"];
+  const semana = [
+    card(cx, gy, 690, 300, { rx: 18 }),
+    sk(cx + 24, gy + 26, 140, 11, C.ink2),
+    ...dias.map((d, i) =>
+      g(
+        [
+          text(cx + 40 + i * 130, gy + 80, d, { size: 15, font: MONO, fill: C.ink2 }),
+          ...[0, 1, 2]
+            .filter((k) => r() > 0.3 || k === 0)
+            .map((k) =>
+              rect(cx + 30 + i * 130, gy + 100 + k * 58, 112, 46, {
+                rx: 12,
+                fill: [C.blue, C.green, C.amber, C.violet][(i + k) % 4],
+                opacity: 0.16,
+              }),
+            ),
+        ].join(""),
+      ),
+    ),
+  ].join("");
+  // Publicações a conferir
+  const px = cx + 720;
+  const pubs = [
+    card(px, gy, 360, 300, { rx: 18 }),
+    sk(px + 24, gy + 26, 120, 11, C.ink2),
+    ...[0, 1, 2, 3].map((i) =>
+      g(
+        [
+          circle(px + 34, gy + 84 + i * 56, 6, { fill: i === 0 ? C.red : C.ink3 }),
+          sk(px + 52, gy + 78 + i * 56, 200 + Math.round(r() * 60), 10, C.ink1),
+          sk(px + 52, gy + 96 + i * 56, 120, 8, C.ink3),
+        ].join(""),
+      ),
+    ),
+  ].join("");
+  // Rodapé: barra da IA
+  const ia = [
+    card(cx, gy + 330, 1080, 90, { rx: 18 }),
+    rect(cx + 24, gy + 356, 38, 38, { rx: 19, fill: C.violet, opacity: 0.2 }),
+    sk(cx + 80, gy + 362, 420, 12, C.ink2),
+    sk(cx + 80, gy + 384, 260, 9, C.ink3),
+    rect(cx + 930, gy + 355, 120, 40, { rx: 20, fill: C.blue }),
+  ].join("");
+  return svg(browser(x, y, w, h, "escritório · início", nav + hoje + semana + pubs + ia));
+};
+
+// Agendamento SB: site do cliente no computador e painel do técnico no celular
+covers["agendamento-sb-inovacoes"] = () => {
+  const r = rng(31);
+  const x = 110;
+  const y = 110;
+  const w = 960;
+  const h = 660;
+  // Calendário de horários livres
+  const cal = [
+    sk(x + 40, y + 90, 260, 18, C.ink1),
+    sk(x + 40, y + 122, 380, 10, C.ink3),
+    card(x + 40, y + 160, 420, 400, { rx: 18 }),
+    ...Array.from({ length: 35 }, (_, i) => {
+      const cx = x + 64 + (i % 7) * 54;
+      const cy = y + 200 + Math.floor(i / 7) * 66;
+      const livre = r() > 0.35 && i % 7 < 5;
+      return rect(cx, cy, 42, 48, {
+        rx: 10,
+        fill: i === 16 ? C.blue : livre ? C.s2 : C.s1,
+        stroke: C.line,
+      });
+    }),
+    card(x + 490, y + 160, 430, 400, { rx: 18 }),
+    sk(x + 514, y + 186, 140, 11, C.ink2),
+    ...[0, 1, 2, 3, 4, 5].map((i) =>
+      rect(x + 514 + (i % 3) * 130, y + 220 + Math.floor(i / 3) * 64, 116, 48, {
+        rx: 12,
+        fill: i === 1 ? C.blue : C.s1,
+        stroke: i === 1 ? "none" : C.line,
+      }),
+    ),
+    sk(x + 514, y + 370, 180, 10, C.ink3),
+    rect(x + 514, y + 394, 382, 54, { rx: 12, fill: C.s1, stroke: C.line }),
+    rect(x + 514, y + 476, 382, 54, { rx: 27, fill: C.blue }),
+  ].join("");
+  // Celular do técnico
+  const px = 1130;
+  const py = 150;
+  const pw = 330;
+  const ph = 620;
+  const tela = [
+    sk(px + 30, py + 70, 120, 12, C.ink1),
+    ...[0, 1, 2, 3, 4, 5, 6].map((i) =>
+      g(
+        [
+          rect(px + 26 + i * 40, py + 100, 32, 44, {
+            rx: 9,
+            fill: i === 2 ? C.blue : C.s2,
+          }),
+        ].join(""),
+      ),
+    ),
+    card(px + 22, py + 166, pw - 44, 190, { rx: 16 }),
+    sk(px + 42, py + 190, 90, 10, C.ink3),
+    sk(px + 42, py + 214, 180, 14, C.ink1),
+    sk(px + 42, py + 240, 140, 10, C.ink3),
+    rect(px + 42, py + 280, pw - 84, 52, { rx: 26, fill: C.green }),
+    ...[0, 1].map((i) =>
+      g(
+        [
+          card(px + 22, py + 376 + i * 90, pw - 44, 76, { rx: 14 }),
+          sk(px + 42, py + 400 + i * 90, 150, 11, C.ink2),
+          sk(px + 42, py + 422 + i * 90, 100, 9, C.ink3),
+        ].join(""),
+      ),
+    ),
+  ].join("");
+  return svg(browser(x, y, w, h, "agendar · serviços", cal) + phone(px, py, pw, ph, tela));
+};
+
+// Rumo: comparação lado a lado de avião, carro e ônibus com o mapa da rota
+covers["rumo"] = () => {
+  const x = 120;
+  const y = 90;
+  const w = 1360;
+  const h = 720;
+  const r = rng(47);
+  const mapa = [
+    rect(x + 30, y + 74, 560, 616, { rx: 18, fill: C.s2 }),
+    ...Array.from({ length: 9 }, (_, i) =>
+      line(x + 30, y + 120 + i * 64, x + 590, y + 90 + i * 70, {
+        stroke: C.line,
+        strokeWidth: 1,
+      }),
+    ),
+    pathEl(
+      smoothPath([
+        [x + 110, y + 600],
+        [x + 210, y + 500],
+        [x + 260, y + 380],
+        [x + 380, y + 300],
+        [x + 470, y + 170],
+      ]),
+      { fill: "none", stroke: C.blue, strokeWidth: 6, strokeLinecap: "round" },
+    ),
+    circle(x + 110, y + 600, 12, { fill: C.green }),
+    circle(x + 470, y + 170, 12, { fill: C.red }),
+  ].join("");
+  const ox = x + 620;
+  const opcoes = ["avião", "carro", "ônibus"]
+    .map((nome, i) =>
+      g(
+        [
+          card(ox, y + 74 + i * 160, 700, 140, { rx: 18 }),
+          text(ox + 28, y + 118 + i * 160, nome, { size: 20, font: MONO, fill: C.ink1 }),
+          sk(ox + 28, y + 138 + i * 160, 220, 10, C.ink3),
+          sk(ox + 28, y + 160 + i * 160, 160, 10, C.ink3),
+          sk(ox + 470, y + 112 + i * 160, 190, 22, i === 1 ? C.green : C.ink1),
+          rect(ox + 470, y + 150 + i * 160, 100 + Math.round(r() * 80), 12, {
+            rx: 6,
+            fill: [C.blue, C.green, C.amber][i],
+            opacity: 0.35,
+          }),
+        ].join(""),
+      ),
+    )
+    .join("");
+  const resumo = [
+    card(ox, y + 560, 700, 130, { rx: 18 }),
+    sk(ox + 28, y + 590, 160, 11, C.ink2),
+    ...[0, 1, 2, 3, 4].map((i) =>
+      rect(ox + 28 + i * 132, y + 620, 116, 44, { rx: 12, fill: C.s1, stroke: C.line }),
+    ),
+  ].join("");
+  return svg(browser(x, y, w, h, "rumo · comparar", mapa + opcoes + resumo));
+};
+
 // ---------- saída ----------
 const root = path.resolve(
   path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1")),

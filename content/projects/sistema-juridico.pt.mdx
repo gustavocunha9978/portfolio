@@ -1,0 +1,111 @@
+---
+title: Sistema jurídico do escritório
+slug: sistema-juridico
+summary: Sistema interno para um escritório de advocacia com prazos contados pelo servidor, busca diária no Diário de Justiça Eletrônico Nacional, financeiro completo, login em duas etapas, permissões por perfil e IA (Claude) que explica publicações e rascunha peças em Word.
+category: [fullstack]
+stack:
+  [
+    Next.js 16,
+    TypeScript,
+    React 19,
+    PostgreSQL,
+    Supabase,
+    Prisma 7,
+    Auth.js,
+    TOTP (2FA),
+    Zod,
+    Anthropic API,
+    docx,
+    Tailwind CSS 4,
+    Vitest,
+    Vercel Cron,
+  ]
+role: Desenvolvedor Fullstack (freelance)
+period: dez 2026
+status: em andamento
+visibility: privado
+cover: /images/projects/sistema-juridico/cover.svg
+gallery: []
+metrics:
+  [
+    "374 testes automatizados",
+    "38 modelos no banco",
+    "4 perfis de acesso",
+    "Custo de até R$ 100/mês",
+  ]
+featured: true
+order: 3
+---
+
+## Problema
+
+O escritório [Maschio & Soares](/pt/projetos/maschio-soares-advogados), que já tinha o site feito por
+mim, controlava prazos, casos e honorários espalhados entre planilha, agenda e e-mail. Perder um
+prazo processual é o erro mais caro da advocacia, e conferir o diário oficial todo dia, OAB por OAB,
+toma tempo de quem deveria estar trabalhando nos casos.
+
+## Solução
+
+Um sistema web em **Next.js 16** com **PostgreSQL no Supabase** via **Prisma 7**, hospedado na
+Vercel na região de São Paulo, feito do zero a partir do levantamento com o escritório.
+
+- **Prazos**: contagem dia a dia a partir da disponibilização no diário, com feriados, recesso e
+  suspensões por tribunal e comarca. Só um advogado confirma, e o servidor refaz a conta antes de
+  agendar. O Início mostra os prazos de hoje e da semana, com data interna 2 dias úteis antes
+- **Busca no diário**: todo dia às 7h o sistema consulta a API pública do **Diário de Justiça
+  Eletrônico Nacional (CNJ)** pela OAB e pelo nome dos advogados e pelo número dos casos ativos. O que
+  já tem caso vai para "A conferir"; o resto espera em "Sem caso", de onde dá para cadastrar o caso já
+  preenchido
+- **Casos e clientes**: andamentos, audiências, pendências e documentos digitalizados
+- **Financeiro**: parcelas, mensalidade, êxito, sucumbência, custas com reembolso, dinheiro do cliente
+  com prestação de contas em PDF, divisão de honorários entre os advogados, contas do escritório e
+  fechamento do mês. Cobrança com **Pix copia e cola** gerado no padrão do Banco Central e recibo em PDF
+- **IA no caso (Claude)**: explica publicações e sugere o prazo, responde perguntas com base nos dados
+  e arquivos do caso e **rascunha peças no estilo dos modelos do escritório**, entregues em Word com o
+  cabeçalho do escritório
+- **Equipe**: convite por link, férias com substituto que ganha acesso só no período, carga de trabalho
+  e histórico de quem fez o quê
+
+## Resultado
+
+- **374 testes** (Vitest) em 25 arquivos, incluindo testes de integração contra um banco de testes
+  separado
+- **38 modelos** e 12 migrations no banco
+- Infra no plano gratuito da Vercel e do Supabase; só a IA tem custo, com teto mensal configurável
+- Backup diário cifrado do banco
+
+## Desafios técnicos
+
+### Quem vê cada caso
+
+São quatro perfis (advogado, secretaria, estagiário e administrador) e regras que se cruzam:
+substituto nas férias, quem "vê todos os casos", estagiário que nunca vê valores, administrador que
+gerencia a equipe mas não abre caso nem conversa de IA. As regras de perfil ficam em um módulo e o
+filtro de casos em outro, e **toda consulta a caso passa por esse filtro no servidor**. Isso fecha
+a porta para IDOR: mudar o id na URL nunca mostra um caso de outra pessoa.
+
+### Segurança de dado sensível
+
+Login em duas etapas obrigatório com aplicativo autenticador, códigos de recuperação e aparelho de
+confiança por 30 dias. Bloqueio progressivo após 5 erros de senha ou código. CPF, RG, documentos e o
+segredo do autenticador ficam **cifrados no banco**. Para a IA, o nome do cliente não é enviado.
+
+### Dinheiro sem erro de arredondamento
+
+Todo valor é um inteiro de centavos do formulário ao banco, e o banco recusa valor zerado ou
+negativo. Os centavos que sobram de uma divisão em parcelas vão nas primeiras, vencimento no dia 31
+cai no último dia dos meses curtos e um lançamento errado é estornado, nunca apagado.
+
+### IA que não inventa jurisprudência
+
+O que a IA não sabe vira `[preencher: ...]` e onde caberia jurisprudência ela deixa `[conferir: ...]`
+para o advogado. Até alguém marcar a peça como revisada, o Word sai com aviso de rascunho. O material
+do caso fica em cache por 5 minutos na Anthropic, o que barateia perguntas seguidas.
+
+## Aprendizados
+
+- Em sistema jurídico, o servidor é a única fonte da verdade para prazo: a tela pode errar, a conta
+  final não.
+- Permissão bem modelada desde o começo evita reescrever metade do sistema quando surge o primeiro
+  "mas a secretária precisa ver isso".
+- IA em contexto profissional precisa deixar claro o que é rascunho e o que foi revisado por gente.

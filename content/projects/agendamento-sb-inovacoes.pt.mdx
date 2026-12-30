@@ -1,0 +1,114 @@
+---
+title: Agendamento e gestão para empresa de ar-condicionado
+slug: agendamento-sb-inovacoes
+summary: Site de agendamento online e painel dos técnicos para a SB Inovações, de Toledo-PR, com taxa de deslocamento pelo endereço, vitrine de aparelhos com Pix e cartão pelo Mercado Pago, ordem de serviço com assinatura, pós-venda e custo fixo de R$ 0 por mês.
+category: [fullstack, web]
+stack:
+  [
+    Next.js 15,
+    TypeScript,
+    React 19,
+    Supabase,
+    PostgreSQL,
+    Mercado Pago,
+    Cloudflare Workers,
+    OpenNext,
+    Tailwind CSS 4,
+    Zod,
+    PWA,
+    Resend,
+    OpenStreetMap,
+    Vitest,
+  ]
+role: Desenvolvedor Fullstack (freelance)
+period: nov–dez 2026
+status: produção
+visibility: privado
+cover: /images/projects/agendamento-sb-inovacoes/cover.svg
+gallery: []
+metrics:
+  [
+    "116 testes automatizados",
+    "Custo fixo de R$ 0/mês",
+    "Pix e cartão em até 12x",
+    "PWA para os técnicos",
+  ]
+featured: true
+order: 4
+---
+
+## Problema
+
+Uma empresa pequena de instalação e manutenção de ar-condicionado marcava tudo por WhatsApp: idas e
+vindas para achar horário, foto do aparelho perdida na conversa, taxa de deslocamento calculada de
+cabeça e nenhum histórico do cliente. Os técnicos passam o dia na rua, então qualquer solução
+precisava caber no celular e não podia ter mensalidade.
+
+## Solução
+
+Um site em **Next.js 15** com **Supabase** (Postgres, Auth e Storage), rodando em **Cloudflare
+Workers via OpenNext**, com a identidade visual da empresa.
+
+### Para o cliente
+
+- Escolhe o serviço e vê **só os horários livres**, com o intervalo de deslocamento entre atendimentos
+  já descontado
+- **Taxa de deslocamento automática pelo endereço**, por faixas de distância (geocodificação com
+  OpenStreetMap)
+- Envia fotos das unidades interna e externa, comprimidas no celular antes do envio
+- Acompanha o pedido por link (recebido → confirmado → técnico a caminho → concluído), remarca ou
+  cancela sozinho até o prazo, vê a garantia e avalia o serviço
+- **Vitrine de aparelhos** com calculadora de BTUs e instalação cobrada junto, por faixa de BTUs
+
+### Para os técnicos
+
+- Painel que abre nos serviços de hoje com **um botão grande por atendimento** mostrando o próximo
+  passo: avisar o cliente → lembrar na véspera → estou a caminho → começar → ordem de serviço
+- **Cobranças com Pix e cartão** pelo Mercado Pago, enviadas por link no WhatsApp
+- **Ordem de serviço** com checklist por tipo, fotos de antes e depois, materiais com baixa no
+  estoque e assinatura do cliente na tela
+- Rota do dia no Google Maps, lembretes prontos para o WhatsApp, clientes, cupons, indique e ganhe,
+  garantias, estoque e relatórios
+- Tudo configurável pelo celular: serviços, horários, taxas, textos das mensagens e contas de acesso
+- Instalável como **PWA**, com avisos no celular para novo agendamento, pagamento e estoque baixo
+
+## Resultado
+
+- No ar desde novembro de 2026, com **custo fixo de R$ 0 por mês** (Cloudflare, Supabase, Resend e
+  OpenStreetMap no plano gratuito)
+- **116 testes** (Vitest) em 12 arquivos
+- O cliente agenda sozinho a qualquer hora e os técnicos têm o dia inteiro em uma tela
+- Pagamentos implementados e testados em modo de teste; a ativação depende da conta do Mercado Pago
+  da empresa
+
+## Desafios técnicos
+
+### Dois clientes, um horário
+
+Dois clientes podem confirmar o mesmo horário no mesmo segundo. Em vez de confiar em checagem na
+aplicação, o banco tem uma **constraint `EXCLUDE`** no Postgres que impede agendamentos sobrepostos,
+e o servidor confere de novo o horário e a taxa antes de gravar.
+
+### Pagamento sem confiar no aviso
+
+O webhook do Mercado Pago só é aceito com **assinatura válida**, e mesmo assim o status é consultado de
+novo na API antes de marcar como pago, conferindo o valor recebido. O link de pagamento usa um código
+aleatório de 43 caracteres, nunca o id, e nenhum dado de cartão passa pelo site.
+
+### Segurança e LGPD
+
+O público não acessa o banco diretamente (**RLS** no Supabase), as fotos ficam em bucket privado com
+links temporários, a vitrine tem limite de pedidos por IP (guardado só como hash), o site envia
+cabeçalhos contra clickjacking e o cliente pode ter os dados excluídos pelo painel.
+
+### Rodar de graça na borda
+
+Next.js em Cloudflare Workers exige cuidado com APIs do Node. A rotina diária roda no cron do próprio
+Worker, e o site se recarrega sozinho quando uma versão nova é publicada com a página aberta.
+
+## Aprendizados
+
+- Para quem trabalha na rua, a melhor tela mostra uma coisa por vez: o próximo passo.
+- Garantir regra de negócio crítica no banco (constraint) é mais confiável do que só no código.
+- Dá para entregar um produto completo para pequena empresa sem custo fixo, escolhendo bem os planos
+  gratuitos.

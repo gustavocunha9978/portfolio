@@ -1,0 +1,108 @@
+---
+title: Booking and field-service app for an AC company
+slug: agendamento-sb-inovacoes
+summary: Online booking site and technician dashboard for SB Inovações, in Toledo, Brazil, with travel fees from the address, an appliance store with Pix and card payments through Mercado Pago, signed work orders, after-sales tools and R$ 0 a month in fixed costs.
+category: [fullstack, web]
+stack:
+  [
+    Next.js 15,
+    TypeScript,
+    React 19,
+    Supabase,
+    PostgreSQL,
+    Mercado Pago,
+    Cloudflare Workers,
+    OpenNext,
+    Tailwind CSS 4,
+    Zod,
+    PWA,
+    Resend,
+    OpenStreetMap,
+    Vitest,
+  ]
+role: Full-stack Developer (freelance)
+period: Nov–Dec 2026
+status: produção
+visibility: privado
+cover: /images/projects/agendamento-sb-inovacoes/cover.svg
+gallery: []
+metrics:
+  ["116 automated tests", "R$ 0/month fixed cost", "Pix and cards up to 12x", "PWA for technicians"]
+featured: true
+order: 4
+---
+
+## Problem
+
+A small air-conditioning installation and maintenance company booked everything over WhatsApp:
+back-and-forth to find a time slot, appliance photos lost in the chat, travel fees worked out in
+someone's head and no customer history. The technicians spend the day on the road, so any solution
+had to fit on a phone and could not have a monthly fee.
+
+## Solution
+
+A **Next.js 15** site with **Supabase** (Postgres, Auth and Storage), running on **Cloudflare
+Workers through OpenNext**, with the company's visual identity.
+
+### For customers
+
+- Pick a service and see **only free time slots**, with travel time between jobs already accounted for
+- **Automatic travel fee from the address**, in distance bands (geocoding with OpenStreetMap)
+- Upload photos of the indoor and outdoor units, compressed on the phone before upload
+- Track the order by link (received → confirmed → technician on the way → done), reschedule or cancel
+  without calling, see the warranty and rate the service
+- **Appliance store** with a BTU calculator and installation charged together, priced by BTU band
+
+### For technicians
+
+- A dashboard that opens on today's jobs with **one big button per job** showing the next step:
+  notify the customer → remind the day before → on my way → start → work order
+- **Payment requests with Pix and cards** through Mercado Pago, sent by link on WhatsApp
+- **Work orders** with a checklist per job type, before and after photos, materials deducted from
+  stock and the customer's signature on screen
+- The day's route in Google Maps, ready-made WhatsApp reminders, customers, coupons, referrals,
+  warranties, stock and reports
+- Everything configurable from the phone: services, hours, fees, message texts and user accounts
+- Installable as a **PWA**, with phone notifications for new bookings, payments and low stock
+
+## Outcome
+
+- Live since November 2026 with **R$ 0 a month in fixed costs** (Cloudflare, Supabase, Resend and
+  OpenStreetMap on free tiers)
+- **116 tests** (Vitest) across 12 files
+- Customers book on their own at any time and technicians see their whole day on one screen
+- Payments are built and tested in sandbox mode; going live depends on the company's Mercado Pago
+  account
+
+## Technical challenges
+
+### Two customers, one time slot
+
+Two customers can confirm the same slot in the same second. Instead of trusting an application-level
+check, the database has a Postgres **`EXCLUDE` constraint** that blocks overlapping bookings, and the
+server re-checks the slot and fee before saving.
+
+### Payments without trusting the notification
+
+The Mercado Pago webhook is only accepted with a **valid signature**, and even then the status is
+fetched again from the API before marking the order as paid, checking the amount received. The payment
+link uses a random 43-character code, never the id, and no card data passes through the site.
+
+### Security and privacy (LGPD)
+
+The public never touches the database directly (**RLS** in Supabase), photos live in a private bucket
+with short-lived links, the store rate-limits orders per IP (stored only as a hash), the site sends
+anti-clickjacking headers and customer data can be deleted from the dashboard.
+
+### Running for free at the edge
+
+Next.js on Cloudflare Workers needs care with Node APIs. The daily job runs on the Worker's own cron,
+and the site reloads itself when a new version ships while the page is open.
+
+## Lessons
+
+- For people working on the road, the best screen shows one thing at a time: the next step.
+- Enforcing a critical business rule in the database (a constraint) is more reliable than in code
+  alone.
+- A complete product for a small business can run with no fixed cost if the free tiers are chosen
+  carefully.
