@@ -55,6 +55,7 @@ export const skillGroups: SkillGroup[] = [
           "sistema-juridico",
           "agendamento-sb-inovacoes",
           "rumo",
+          "app-bebe",
           "portfolio",
         ],
       },
@@ -73,7 +74,7 @@ export const skillGroups: SkillGroup[] = [
       {
         name: "Web Push",
         level: "production",
-        where: ["orcamento-compartilhado", "agendamento-sb-inovacoes"],
+        where: ["orcamento-compartilhado", "agendamento-sb-inovacoes", "app-bebe"],
       },
       {
         name: "REST APIs",
@@ -135,7 +136,7 @@ export const skillGroups: SkillGroup[] = [
       {
         name: "Vite",
         level: "production",
-        where: ["contagem-pessoas-igreja", "orcamento-compartilhado", "escalas-life"],
+        where: ["contagem-pessoas-igreja", "orcamento-compartilhado", "app-bebe", "escalas-life"],
       },
       { name: "shadcn/ui", level: "production", where: ["carteira-investimentos"] },
       { name: "WordPress (temas)", level: "production", where: ["maschio-soares-advogados"] },
@@ -157,6 +158,7 @@ export const skillGroups: SkillGroup[] = [
           "orcamento-compartilhado",
           "escalas-life",
           "rumo",
+          "app-bebe",
         ],
       },
       { name: "Flutter", level: "learning" },
@@ -260,6 +262,7 @@ export const skillGroups: SkillGroup[] = [
           "orcamento-compartilhado",
           "agendamento-sb-inovacoes",
           "rumo",
+          "app-bebe",
           "portfolio",
         ],
       },
@@ -297,7 +300,7 @@ export const skillGroups: SkillGroup[] = [
       {
         name: "Firebase Firestore",
         level: "production",
-        where: ["orcamento-compartilhado", "rumo", "broadcast"],
+        where: ["orcamento-compartilhado", "app-bebe", "rumo", "broadcast"],
       },
       { name: "MySQL", level: "production", where: ["biopark"] },
       { name: "Oracle / PL-SQL", level: "production", where: ["benfatto"] },

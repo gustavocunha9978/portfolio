@@ -41,7 +41,7 @@ Os trechos `[TODO]` somem em produção; se a seção inteira ficar vazia, o tí
 - [ ] Escalas Life: confirmar quais itens de "Evolução do produto" foram seus para mover para "Minhas entregas"
 - [ ] Carteira: prints sem valores reais (use dados de exemplo) para trocar a capa ilustrativa
 - [ ] Sistema jurídico e agendamento da SB Inovações: confirmar com os clientes se podem aparecer pelo nome e com prints
-- [ ] App de cuidados do bebê (repo josue): decidir se entra no portfólio; ficou de fora por ter dados de saúde da família
+- [ ] App de cuidados do bebê: o case não cita nome nem a parte de saúde da família (internação, prematuro, pós-parto); revisar se quer mostrar mais
 
 ## 5. Case de Power BI
 

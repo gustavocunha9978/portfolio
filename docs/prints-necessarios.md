@@ -55,6 +55,7 @@ Rode o script de seed da demo antes de printar.
 | `sistema-juridico`         | Início com prazos da semana (dados fictícios, sem clientes reais) |
 | `agendamento-sb-inovacoes` | Página de agendamento e painel do técnico no celular              |
 | `rumo`                     | Comparação de avião, carro e ônibus com o mapa                    |
+| `app-bebe`                 | Início e rotina com dados de exemplo (sem fotos nem nome do bebê) |
 | `orcamento-compartilhado`  | Dois celulares com o mesmo orçamento sincronizado                 |
 | `escalas-life`             | Escala do mês e tela de disponibilidade do voluntário             |
 | `submita`                  | Tela de avaliação com a análise do PDF pela IA                    |

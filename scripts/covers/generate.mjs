@@ -1616,6 +1616,75 @@ covers["rumo"] = () => {
   return svg(browser(x, y, w, h, "rumo · comparar", mapa + opcoes + resumo));
 };
 
+// App do bebê: dois celulares com a tela inicial (botões de registro) e o gráfico de sono
+covers["app-bebe"] = () => {
+  const telaInicio = (px, py, pw) =>
+    [
+      sk(px + 30, py + 70, 110, 12, C.ink1),
+      sk(px + 30, py + 92, 170, 9, C.ink3),
+      card(px + 22, py + 124, pw - 44, 96, { rx: 16 }),
+      sk(px + 42, py + 148, 90, 9, C.ink3),
+      sk(px + 42, py + 170, 160, 14, C.ink1),
+      ...[0, 1, 2, 3].map((i) =>
+        g(
+          [
+            rect(
+              px + 22 + (i % 2) * ((pw - 54) / 2 + 10),
+              py + 240 + Math.floor(i / 2) * 120,
+              (pw - 54) / 2,
+              106,
+              {
+                rx: 18,
+                fill: [C.green, C.blue, C.amber, C.violet][i],
+                opacity: 0.18,
+              },
+            ),
+            circle(
+              px + 22 + (i % 2) * ((pw - 54) / 2 + 10) + 34,
+              py + 278 + Math.floor(i / 2) * 120,
+              14,
+              {
+                fill: [C.green, C.blue, C.amber, C.violet][i],
+              },
+            ),
+          ].join(""),
+        ),
+      ),
+      rect(px + 22, py + 490, pw - 44, 52, { rx: 26, fill: C.s2 }),
+    ].join("");
+  const r = rng(53);
+  const telaSono = (px, py, pw) =>
+    [
+      sk(px + 30, py + 70, 90, 12, C.ink1),
+      card(px + 22, py + 104, pw - 44, 250, { rx: 16 }),
+      sk(px + 42, py + 126, 120, 9, C.ink3),
+      rect(px + 42, py + 190, pw - 84, 70, { rx: 8, fill: C.blue, opacity: 0.08 }),
+      ...Array.from({ length: 14 }, (_, i) => {
+        const hgt = 60 + Math.round(r() * 110);
+        return rect(px + 44 + i * ((pw - 88) / 14), py + 330 - hgt, (pw - 88) / 14 - 5, hgt, {
+          rx: 3,
+          fill: C.blue,
+          opacity: 0.75,
+        });
+      }),
+      ...[0, 1, 2].map((i) =>
+        g(
+          [
+            card(px + 22, py + 372 + i * 64, pw - 44, 52, { rx: 14 }),
+            circle(px + 46, py + 398 + i * 64, 7, { fill: [C.green, C.amber, C.ink3][i] }),
+            sk(px + 64, py + 393 + i * 64, 130, 10, C.ink2),
+          ].join(""),
+        ),
+      ),
+    ].join("");
+  const pw = 330;
+  const ph = 620;
+  return svg(
+    phone(400, 140, pw, ph, telaInicio(400, 140, pw)) +
+      phone(870, 140, pw, ph, telaSono(870, 140, pw)),
+  );
+};
+
 // ---------- saída ----------
 const root = path.resolve(
   path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1")),

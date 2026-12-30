@@ -1,0 +1,90 @@
+---
+title: App de cuidados do bebê
+slug: app-bebe
+summary: PWA para a família cuidar de um recém-nascido, com rotina de mamadas, fraldas e sono, vacinas com Google Agenda, crescimento pela curva da OMS, guias com busca offline e rede de apoio com permissão por seção, tudo no plano gratuito do Firebase.
+category: [fullstack, mobile]
+stack:
+  [
+    React 19,
+    TypeScript,
+    Vite,
+    Tailwind CSS 4,
+    Firebase Auth,
+    Firestore,
+    Firebase Hosting,
+    PWA,
+    Web Push,
+    Zod,
+    GitHub Actions,
+    Vitest,
+  ]
+role: Desenvolvedor Fullstack (projeto pessoal)
+period: nov–dez 2026
+status: produção
+visibility: privado
+cover: /images/projects/app-bebe/cover.svg
+gallery: []
+metrics:
+  ["221 testes automatizados", "Permissão por seção", "Funciona offline", "Custo de R$ 0/mês"]
+featured: false
+order: 12
+---
+
+## Problema
+
+Com um recém-nascido em casa, as perguntas são sempre as mesmas: quando foi a última mamada, de qual
+lado, quantas fraldas hoje, está na hora de dormir, qual vacina vem agora. As respostas ficavam
+espalhadas entre bloco de notas, grupo de WhatsApp e a memória de quem estava acordado de madrugada.
+E avós e tios queriam ajudar sem ter acesso a tudo.
+
+## Solução
+
+Um **PWA** em **React 19 + TypeScript + Vite** com **Firebase** (Auth com Google, Firestore com cache
+offline e Hosting), sincronizado em tempo real entre os aparelhos e instalável no celular.
+
+- **Rotina**: botões grandes para registrar mamada (com cronômetro e lado sugerido), mamadeira,
+  fralda, sono e banho, com **Desfazer** e linha do tempo editável
+- **Sono**: janela acordado pela idade, análise da noite, cochilos × noite e gráficos de 14 dias com a
+  faixa recomendada
+- **Leite estocado** com validade de geladeira e congelador e aviso antes de vencer
+- **Saúde**: vacinas do calendário do SUS com link para o Google Agenda e arquivo `.ics`, consultas com
+  perguntas e anotações, crescimento pela **curva da OMS** e remédios
+- **Resumo para o pediatra** em PDF com a rotina da semana, peso, vacinas pendentes e perguntas
+- **Guias** por fase e **busca offline com sinônimos** ("umbigo" acha "coto umbilical"), sem nada sair
+  do celular; o botão **Perguntar ao Claude** abre a conversa com a pergunta pronta, sem chave de API
+  no app
+- **Família**: álbum, marcos, escala de quem cuida em cada período, enxoval e **modo madrugada**
+- **Avisos no celular** por Web Push e mensagens prontas para o WhatsApp
+
+## Resultado
+
+- Em uso diário pela família desde novembro de 2026
+- **221 testes** (Vitest) em 24 arquivos, incluindo testes das **regras do Firestore** no emulador
+- **Custo de R$ 0 por mês**: Firebase no plano Spark, sem Cloud Functions e sem Storage pago
+
+## Desafios técnicos
+
+### Rede de apoio com permissão de verdade
+
+Para cada convidado, os pais escolhem seção por seção **Nada, Ver ou Editar**, com modelos prontos. A
+regra está nas **regras do Firestore**, não só na tela: login apenas com Google e e-mail verificado,
+cada registro assinado pelo e-mail de quem criou e quem só pode editar o que registrou não consegue
+mexer no resto. Convidados veem as fotos sem opção de salvar ou baixar.
+
+### Grátis sem abrir mão de recurso
+
+O Firebase Storage passou a exigir plano pago, então as fotos são reduzidas no próprio celular (cerca
+de 200 KB, mais uma miniatura) e guardadas no Firestore. Os avisos diários saem de um agendamento no
+**GitHub Actions** com Web Push (VAPID), no lugar de Cloud Functions. O app e o script de avisos usam
+os mesmos esquemas **Zod**.
+
+### Feito para usar com uma mão, de madrugada
+
+Botões grandes, Desfazer em vez de confirmação, modo madrugada com pouca luz e tudo funcionando sem
+internet, sincronizando quando a conexão volta.
+
+## Aprendizados
+
+- Permissão tem que morar no backend (aqui, nas regras do Firestore); esconder botão não protege dado.
+- Um app 100% cliente com Firebase resolve muito bem um produto pequeno e em tempo real, sem custo.
+- Projetar para o pior momento de uso (madrugada, uma mão livre) melhora o app para todos os outros.

@@ -1,0 +1,91 @@
+---
+title: Newborn care app
+slug: app-bebe
+summary: PWA for a family caring for a newborn, with feeding, diaper and sleep tracking, vaccines linked to Google Calendar, WHO growth charts, offline-searchable guides and a support network with per-section permissions, all on Firebase's free tier.
+category: [fullstack, mobile]
+stack:
+  [
+    React 19,
+    TypeScript,
+    Vite,
+    Tailwind CSS 4,
+    Firebase Auth,
+    Firestore,
+    Firebase Hosting,
+    PWA,
+    Web Push,
+    Zod,
+    GitHub Actions,
+    Vitest,
+  ]
+role: Full-stack Developer (personal project)
+period: Nov–Dec 2026
+status: produção
+visibility: privado
+cover: /images/projects/app-bebe/cover.svg
+gallery: []
+metrics: ["221 automated tests", "Per-section permissions", "Works offline", "R$ 0/month to run"]
+featured: false
+order: 12
+---
+
+## Problem
+
+With a newborn at home, the questions never change: when was the last feed, which side, how many
+diapers today, is it time to sleep, which vaccine is next. The answers were scattered across a notes
+app, a WhatsApp group and the memory of whoever was awake at 3 a.m. And grandparents and relatives
+wanted to help without seeing everything.
+
+## Solution
+
+A **PWA** in **React 19 + TypeScript + Vite** with **Firebase** (Google Auth, Firestore with offline
+cache and Hosting), synced in real time across devices and installable on phones.
+
+- **Routine**: big buttons to log breastfeeding (with a timer and suggested side), bottles, diapers,
+  sleep and baths, with **Undo** and an editable timeline
+- **Sleep**: wake windows by age, a night analysis, naps × night and 14-day charts with the
+  recommended range
+- **Stored breast milk** with fridge and freezer expiry and a warning before it expires
+- **Health**: Brazil's public vaccination schedule with Google Calendar links and `.ics` files,
+  appointments with questions and notes, **WHO growth charts** and medicines
+- **Paediatrician summary** as a PDF with the week's routine, weight, pending vaccines and questions
+- **Guides** by stage and **offline search with synonyms**, with nothing leaving the phone; an **Ask
+  Claude** button opens a conversation with the question pre-filled, with no API key in the app
+- **Family**: photo album, milestones, a rota of who is on duty each period, baby gear list and a
+  **night mode**
+- **Phone notifications** via Web Push and ready-made WhatsApp messages
+
+## Outcome
+
+- In daily use by the family since November 2026
+- **221 tests** (Vitest) across 24 files, including **Firestore security-rule** tests in the emulator
+- **R$ 0 a month**: Firebase on the Spark plan, no Cloud Functions and no paid Storage
+
+## Technical challenges
+
+### A support network with real permissions
+
+For each guest, the parents choose **None, View or Edit** section by section, with ready-made
+presets. The rule lives in the **Firestore security rules**, not just the UI: Google sign-in with a
+verified e-mail only, every record signed by its creator's e-mail, and someone who may only edit their
+own entries cannot touch the rest. Guests can see photos but cannot save or download them.
+
+### Free without giving up features
+
+Firebase Storage now requires a paid plan, so photos are resized on the phone (about 200 KB plus a
+thumbnail) and stored in Firestore. Daily notifications come from a **GitHub Actions** schedule with
+Web Push (VAPID) instead of Cloud Functions. The app and the notification script share the same
+**Zod** schemas.
+
+### Built for one hand at 3 a.m.
+
+Big buttons, Undo instead of confirmation dialogs, a low-light night mode and everything working
+offline, syncing when the connection comes back.
+
+## Lessons
+
+- Permissions must live on the backend (here, in the Firestore rules); hiding a button protects
+  nothing.
+- A fully client-side Firebase app handles a small real-time product very well, at no cost.
+- Designing for the worst moment of use (night, one free hand) makes the app better for every other
+  moment.
